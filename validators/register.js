@@ -25,6 +25,7 @@ const schema = {
     max: 22,
     required: true,
   },
+  $$strict: true,
 };
 
 module.exports = v.compile(schema);
