@@ -26,11 +26,20 @@ exports.register = async (req, res) => {
 
   const accessToken = generateToken(user);
 
-  res.json({
-    accessToken,
+  res.cookie("token", accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 60 * 24 * 7,
+  });
+
+  res.status(201).json({
+    message: "با موفقیت حساب کاربری ایجاد شد",
   });
 };
 
-exports.login = async (req, res) => {};
+exports.login = async (req, res) => {
+  res.json("Hello World");
+};
 
 exports.getMe = async (req, res) => {};
