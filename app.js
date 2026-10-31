@@ -4,6 +4,7 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const helmet = require("helmet");
 const authRouter = require("./routes/auth");
+const chatRouter = require("./routes/chat");
 
 const app = express();
 
@@ -15,5 +16,6 @@ app.use(cors());
 
 // Routes
 app.use("/api/auth", authRouter);
+app.use("/api/chat", chatRouter);
 
 module.exports = app;
