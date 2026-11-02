@@ -15,6 +15,14 @@ const schema = mongoose.Schema(
       type: String,
       required: true,
     },
+    isAnswer: {
+      type: Number, // 0 -> false || 1 -> true
+      required: true,
+    },
+    mainMessage: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Messages",
+    },
   },
   { timestamps: true },
 );

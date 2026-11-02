@@ -1,7 +1,6 @@
 const conversationModel = require("../models/conversations");
 const messagesModel = require("../models/messages");
 const { AINativeClient } = require("@ainative/sdk");
-const { isValidObjectId } = require("mongoose");
 
 async function sendMessageToAi(message, model) {
   const client = new AINativeClient({
@@ -10,7 +9,7 @@ async function sendMessageToAi(message, model) {
   });
 
   const response = await client.post("chat/completions", {
-    model,
+    model: model,
     messages: [
       {
         role: "user",
@@ -22,16 +21,6 @@ async function sendMessageToAi(message, model) {
   const answer = response.data.choices[0].message.content;
 
   return answer;
-}
-
-function isValidID(id, res) {
-  const isValidID = isValidObjectId(id);
-
-  if (!isValidID) {
-    return res.status(409).json({
-      message: "آیدی نامعتبر است",
-    });
-  }
 }
 
 exports.getAllConversations = async (req, res) => {
@@ -50,8 +39,6 @@ exports.getOneConversation = async (req, res) => {
   try {
     const { id } = req.params;
 
-    isValidID(id, res);
-
     const conversation = await conversationModel
       .findById(id)
       .populate("messages");
@@ -62,9 +49,32 @@ exports.getOneConversation = async (req, res) => {
   }
 };
 
-exports.updateConversation = async (req, res) => {};
+exports.updateConversation = async (req, res) => {
+  try {
+    const { title } = req.body;
+    const { id } = req.params;
 
-exports.removeConversation = async (req, res) => {};
+    const conversation = await conversationModel.findByIdAndUpdate(id, {
+      title,
+    });
+
+    res.status(200).json({ message: "عنوان مکالمه باموفقیت ویرایش شد" });
+  } catch (err) {
+    return res.status(409).json(err);
+  }
+};
+
+exports.removeConversation = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const conversation = await conversationModel.findByIdAndDelete(id);
+
+    res.status(200).json({ message: "عنوان مکالمه باموفقیت حدف شد" });
+  } catch (err) {
+    return res.status(409).json(err);
+  }
+};
 
 exports.sendMessage = async (req, res) => {
   try {
@@ -91,6 +101,7 @@ exports.sendMessage = async (req, res) => {
       conversationId: conversation._id,
       content,
       role,
+      isAnswer: 0,
     });
 
     const answer = await sendMessageToAi(content, model);
@@ -99,6 +110,8 @@ exports.sendMessage = async (req, res) => {
       conversationId: conversation._id,
       content: answer,
       role: "ASSISTANT",
+      isAnswer: 1,
+      mainMessage: message._id,
     });
 
     res.status(201).json({ message: "پیام با موفقیت ارسال شد", answer });
@@ -109,7 +122,7 @@ exports.sendMessage = async (req, res) => {
 
 //* Get Available Models
 
-// async function getAvailableModels() {
+// async function getAvailablmessageeModels() {
 //   const response = await fetch(
 //     "https://api.ainative.studio/api/v1/models/available",
 //     {
