@@ -1,6 +1,7 @@
 const conversationModel = require("../models/conversations");
 const messagesModel = require("../models/messages");
 const { AINativeClient } = require("@ainative/sdk");
+const { isValidObjectId } = require("mongoose");
 
 async function sendMessageToAi(message, model) {
   const client = new AINativeClient({
@@ -23,11 +24,43 @@ async function sendMessageToAi(message, model) {
   return answer;
 }
 
-exports.newConversation = async (req, res) => {};
+function isValidID(id, res) {
+  const isValidID = isValidObjectId(id);
 
-exports.getAllConversations = async (req, res) => {};
+  if (!isValidID) {
+    return res.status(409).json({
+      message: "آیدی نامعتبر است",
+    });
+  }
+}
 
-exports.getOneConversation = async (req, res) => {};
+exports.getAllConversations = async (req, res) => {
+  try {
+    const { user } = req;
+
+    const conversations = await conversationModel.find({ user: user.id });
+
+    res.status(200).json(conversations);
+  } catch (err) {
+    return res.status(409).json(err);
+  }
+};
+
+exports.getOneConversation = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    isValidID(id, res);
+
+    const conversation = await conversationModel
+      .findById(id)
+      .populate("messages");
+
+    return res.status(200).json({ conversation });
+  } catch (err) {
+    return res.status(409).json(err);
+  }
+};
 
 exports.updateConversation = async (req, res) => {};
 
@@ -90,5 +123,3 @@ exports.sendMessage = async (req, res) => {
 
 //   console.dir(data, { depth: null });
 // }
-
-// getAvailableModels();

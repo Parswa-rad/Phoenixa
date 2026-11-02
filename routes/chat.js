@@ -5,8 +5,6 @@ const controller = require("../controllers/chat");
 
 const router = express.Router();
 
-router.route("/conversation").post(auth, controller.newConversation);
-
 router.route("/conversations").get(auth, controller.getAllConversations);
 
 router
