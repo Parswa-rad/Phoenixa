@@ -17,8 +17,16 @@ const schema = mongoose.Schema(
     },
   },
   {
-    timestamp: true,
+    timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
   },
 );
+
+schema.virtual("messages", {
+  ref: "Messages",
+  localField: "_id",
+  foreignField: "conversationId",
+});
 
 module.exports = mongoose.model("Conversation", schema);
