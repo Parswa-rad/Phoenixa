@@ -15,4 +15,6 @@ router
 
 router.route("/messages").post(auth, controller.sendMessage);
 
+router.route("/message/:id").patch(auth, controller.updateMessage);
+
 module.exports = router;

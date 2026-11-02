@@ -70,7 +70,11 @@ exports.removeConversation = async (req, res) => {
 
     const conversation = await conversationModel.findByIdAndDelete(id);
 
-    res.status(200).json({ message: "عنوان مکالمه باموفقیت حدف شد" });
+    const message = await messagesModel.deleteMany({
+      conversationId: id,
+    });
+
+    res.status(200).json({ message: "مکالمه باموفقیت حدف شد" });
   } catch (err) {
     return res.status(409).json(err);
   }
@@ -104,17 +108,40 @@ exports.sendMessage = async (req, res) => {
       isAnswer: 0,
     });
 
-    const answer = await sendMessageToAi(content, model);
+    // const answer = await sendMessageToAi(content, model);
 
     const aiAnswer = await messagesModel.create({
       conversationId: conversation._id,
-      content: answer,
+      content: "من هوش مصنوعی هستم",
       role: "ASSISTANT",
       isAnswer: 1,
       mainMessage: message._id,
     });
 
-    res.status(201).json({ message: "پیام با موفقیت ارسال شد", answer });
+    res.status(201).json({ message: "پیام با موفقیت ارسال شد" });
+  } catch (err) {
+    return res.status(409).json(err);
+  }
+};
+
+exports.updateMessage = async (req, res) => {
+  try {
+    const { content } = req.body;
+    const { id } = req.params;
+
+    const message = await messagesModel
+      .findByIdAndUpdate(id, { content })
+      .populate("conversationId")
+      .lean();
+
+    // const answer = await sendMessageToAi(content, message.conversationId.model);
+
+    const aiAnswer = await messagesModel.findOneAndUpdate(
+      { mainMessage: message._id },
+      { content: "سلام، چطور میتوانم به شما کمک کنم؟" }, // answer
+    );
+
+    res.status(200).json({ message: "پیام با موفقیت ویرایش شد" });
   } catch (err) {
     return res.status(409).json(err);
   }
@@ -127,7 +154,7 @@ exports.sendMessage = async (req, res) => {
 //     "https://api.ainative.studio/api/v1/models/available",
 //     {
 //       headers: {
-//         "X-API-Key": "sk_yyNGObkxK3akbDD577SZNFtY6bqyU75d53U-5ka8cmU",
+//         "X-API-Key": process.env.AINATIVE_API_KEY,
 //       },
 //     },
 //   );
