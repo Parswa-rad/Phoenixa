@@ -1,114 +1,185 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Dana";
-  src: url("../fonts/Dana/woff2/DanaFaNum-Regular.woff2");
+    font-family: "Dana";
+    src: url("../fonts/Dana/woff2/DanaFaNum-Regular.woff2");
 }
 
 @font-face {
-  font-family: "Dana Medium";
-  src: url("../fonts/Dana/woff2/DanaFaNum-Medium.woff2");
+    font-family: "Dana Medium";
+    src: url("../fonts/Dana/woff2/DanaFaNum-Medium.woff2");
 }
 
 @font-face {
-  font-family: "Dana DemiBold";
-  src: url("../fonts/Dana/woff2/DanaFaNum-DemiBold.woff2");
+    font-family: "Dana DemiBold";
+    src: url("../fonts/Dana/woff2/DanaFaNum-DemiBold.woff2");
 }
 
 @font-face {
-  font-family: "Rokh Bold";
-  src: url("../fonts/Rokh/woff2/Rokh-Bold.woff2");
+    font-family: "Rokh Bold";
+    src: url("../fonts/Rokh/woff2/Rokh-Bold.woff2");
 }
 
 @font-face {
-  font-family: "Rokh Medium";
-  src: url("../fonts/Rokh/woff2/Rokh-Medium.woff2");
+    font-family: "Rokh Medium";
+    src: url("../fonts/Rokh/woff2/Rokh-Medium.woff2");
 }
 
 @font-face {
-  font-family: "Rokh ExtraBold";
-  src: url("../fonts/Rokh/woff2/Rokh-ExtraBold.woff2");
+    font-family: "Rokh ExtraBold";
+    src: url("../fonts/Rokh/woff2/Rokh-ExtraBold.woff2");
 }
 
 @theme {
-  /* Fonts */
-  --font-Dana: "Dana";
-  --font-DanaMedium: "Dana Medium";
-  --font-DanaDemiBold: "Dana DemiBold";
-  --font-RokhBold: "Rokh Bold";
-  --font-RokhMedium: "Rokh Medium";
-  --font-RokhExtraBold: "Rokh ExtraBold";
+    /* Fonts */
+    --font-Dana: "Dana";
+    --font-DanaMedium: "Dana Medium";
+    --font-DanaDemiBold: "Dana DemiBold";
+    --font-RokhBold: "Rokh Bold";
+    --font-RokhMedium: "Rokh Medium";
+    --font-RokhExtraBold: "Rokh ExtraBold";
+    --font-Arial : "Arial";
 
-  /* Colors */
-  --color-background: #050505;
+    /* Colors */
+    --color-background: #050505;
+    --color-primary: #FF541F;
+
+    --breakpoint-xs: 420px;
+}
+
+@utility container {
+    @apply px-4 md:px-6 max-w-7xl mx-auto;
 }
 
 @layer utilities {
+    .transition-main {
+        @apply transition-all ease-in duration-200;
+    }
+
+    .flex-center {
+        @apply flex items-center justify-center;
+    }
+
+    .overlay--show {
+        opacity: 100;
+        visibility: visible;
+    }
 }
 
 @layer components {
-  /*  Custom Scroll  */
-  ::-webkit-scrollbar {
-    width: 4px;
-    height: 3px !important;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 10px;
-  }
-
-  /* Handle on hover */
-  ::-webkit-scrollbar-thumb:hover {
-    background: #e0f2f1;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /*  Background  */
-  .cyber-pattern {
-    width: 100%;
-    height: 100vh;
-    background-color: #050505;
-
-    background-image:
-      radial-gradient(circle at center, transparent 30%, #000 90%),
-      linear-gradient(rgba(3, 233, 244, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(3, 233, 244, 0.1) 1px, transparent 1px),
-      linear-gradient(rgba(217, 3, 244, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(217, 3, 244, 0.05) 1px, transparent 1px);
-
-    background-size:
-      100% 100%,
-      60px 60px,
-      60px 60px,
-      20px 20px,
-      20px 20px;
-    animation: cyber-move 10s linear infinite;
-  }
-
-  @keyframes cyber-move {
-    0% {
-      background-position:
-        0 0,
-        0 0,
-        0 0,
-        0 0,
-        0 0;
+    /*  Custom Scroll  */
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 3px !important;
     }
-    100% {
-      background-position:
-        0 0,
-        60px 60px,
-        60px 60px,
-        40px 40px,
-        40px 40px;
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
     }
-  }
+
+    ::-webkit-scrollbar-thumb {
+        background: #3b2418;
+        border-radius: 10px;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .menu-link {
+        @apply transition-all ease-in duration-200 text-xs lg:text-sm text-[#c4c4c8] hover:text-[#f97316]
+    }
+
+    .primary-btn {
+        background: linear-gradient(135deg, #ff812d, #ea580c);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(234, 88, 12, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        padding: 12px 24px;
+        transition: all 200ms ease-in;
+    }
+
+    .primary-btn:hover {
+        box-shadow: 0 8px 26px #ea580c54, inset 0 1px #ffffff40;
+    }
+
+    .menu-mobile-item {
+        @apply border-b border-b-[#1d1d1d] pb-4;
+    }
+
+    .menu-mobile-link {
+        @apply text-sm text-[#c4c4c8];
+    }
+
+    @keyframes orbFloat {
+        0%, 100% {
+            transform: translateY(0) rotate(0);
+        }
+        50% {
+            transform: translateY(-14px) rotate(2deg);
+        }
+    }
+
+    .hero-icon {
+        animation: 7s ease-in-out infinite orbFloat;
+        @apply max-h-170 max-w-170 mx-auto lg:w-auto lg:h-auto
+    }
+
+    .circle {
+        @apply size-1 bg-orange-600 rounded-full shadow-[0_1px_8px_#ea580c] animate-bounce animate-pulse;
+    }
+
+    .float-card {
+        @apply absolute z-10 border border-white/5 shadow-[0_20px_50px_#00000/45] backdrop-blur-lg rounded-2xl p-2.5 md:py-3  md:px-4;
+        animation: floatCard 6s ease-in-out infinite;
+        background: linear-gradient(145deg, rgba(28, 28, 28, 0.9), rgba(12, 12, 12, 0.85));
+    }
+
+    @keyframes floatCard {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    .avatar {
+        background: linear-gradient(145deg, #49230f, #191919);
+        place-items: center;
+        @apply grid text-[#fdba74] text-xs w-8 h-8 border-2 border-background rounded-full -ml-3;
+    }
+
+    .feature-card {
+        background: linear-gradient(145deg, rgb(18, 18, 18), rgb(11, 11, 11));
+        @apply relative p-5.5 border border-white/9 rounded-3xl transition-all ease-in duration-300 cursor-pointer overflow-hidden;
+    }
+
+    .feature-card::after {
+        content: "";
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #f97316, transparent);;
+        border-radius: 100px;
+        filter: blur(1px);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        opacity: 0;
+        transition: all 300ms ease-in;
+    }
+
+    .feature-card:hover {
+        border-color: rgba(249, 115, 22, 0.3);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        transform: translateY(-7px)
+    }
+
+    .feature-card:hover::after {
+        opacity: 100;
+    }
+
+    .overlay {
+        @apply fixed inset-0 bg-black/50 blur-2xl z-9999 opacity-0 invisible;
+    }
 }

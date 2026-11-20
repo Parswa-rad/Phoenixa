@@ -1,10 +1,1189 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa-IR" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./styles/main.css" />
-    <title>Phoenix Ai</title>
-  </head>
-  <body class="font-Dana bg-background text-white overflow-hidden"></body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/main.css">
+    <title>Phonixa</title>
+</head>
+<body class="font-Dana bg-background text-[#fafafa] text-sm">
+<svg class="hidden">
+    <symbol id="arrow-long-left" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18"/>
+    </symbol>
+    <symbol id="bars-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+    </symbol>
+    <symbol id="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+    </symbol>
+    <symbol id="sparkles" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/>
+    </symbol>
+    <symbol id="bolt" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
+    </symbol>
+    <symbol id="check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
+    </symbol>
+    <symbol id="pencil-square" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/>
+    </symbol>
+    <symbol id="magnifying-glass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
+    </symbol>
+    <symbol id="chat-bubble-oval-left" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 0 1-.923 1.785A5.969 5.969 0 0 0 6 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337Z"/>
+    </symbol>
+    <symbol id="chevron-down" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+    </symbol>
+    <symbol id="code-bracket" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/>
+    </symbol>
+    <symbol id="light-bulb" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+    </symbol>
+    <symbol id="academic-cap" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/>
+    </symbol>
+    <symbol id="arrow-long-down" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25 12 21m0 0-3.75-3.75M12 21V3"/>
+    </symbol>
+    <symbol id="plus" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+    </symbol>
+
+</svg>
+<header x-data="{
+                   isOpen: false
+                }" class="pb-44">
+    <nav class="fixed right-5 left-5 max-w-7xl mx-auto top-5 z-1000">
+        <div class="hidden md:flex items-center justify-between px-9 py-4 bg-white/2 backdrop-blur-3xl rounded-full border border-[#ffffff1a]">
+            <div>
+                <h1 class="font-RokhBold text-2xl lg:text-[26px]/8">فونیکسا</h1>
+            </div>
+            <div>
+                <ul class="flex items-center gap-x-4 lg:gap-x-6">
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">خانه</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#features" class="menu-link">ویژگی‌ها</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#intro" class="menu-link">چرا فونیکسا؟</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#pricing" class="menu-link">تعرفه‌ها</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#faq" class="menu-link">سوالات متداول
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/about-us" class="menu-link">
+                            درباره ما</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="flex items-center gap-x-3 lg:gap-x-5">
+                <div>
+                    <button>
+                        <a class="text-[#c4c4c8] transition-main hover:text-[#f97316]" href="/login">ورود</a>
+                    </button>
+                </div>
+                <div>
+                    <button class="primary-btn">
+                        <a href="/chat">
+                            شروع گفتگو
+                        </a>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div
+                class="relative flex md:hidden items-center justify-between p-3 bg-white/2 backdrop-blur-3xl rounded-[20px] border border-[#ffffff1a]">
+            <div>
+                <h1 class="font-RokhBold text-xl">فونیکسا</h1>
+            </div>
+            <div>
+                <button @click="isOpen = !isOpen"
+                        class="bg-[#111] border border-white/17 rounded-xl p-2.5 transition-main active:scale-93">
+                    <svg class="size-6">
+                        <use :href="isOpen ?  '#x-mark' : '#bars-3'"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div style="transition: all 250ms ease-in, transform 300ms cubic-bezier(0.16, 1, 0.3, 1)"
+             :class="isOpen ? 'scale-100 translate-y-0 opacity-100 visible' : 'scale-0 opacity-0 invisible'"
+             class="absolute top-20 left-0 right-0 bg-[#0a0a0af7] border border-[#292929] rounded-3xl max-w-100 mx-auto px-5 py-6 backdrop-blur-lg scale-[0.98] -translate-y-2 z-10000 opacity-0 invisible">
+            <div>
+                <ul class="space-y-4">
+                    <li class="menu-mobile-item">
+                        <a href="#" class="menu-mobile-link">خانه</a>
+                    </li>
+                    <li class="menu-mobile-item">
+                        <a href="#" class="menu-mobile-link">ویژگی‌ها</a>
+                    </li>
+                    <li class="menu-mobile-item">
+                        <a href="#" class="menu-mobile-link">چرا فونیکسا؟</a>
+                    </li>
+                    <li class="menu-mobile-item">
+                        <a href="#" class="menu-mobile-link">تعرفه‌ها</a>
+                    </li>
+                    <li class="menu-mobile-item">
+                        <a href="#" class="menu-mobile-link">سوالات متداول</a>
+                    </li>
+                    <li class="menu-mobile-item">
+                        <a href="#" class="menu-mobile-link">درباره ما</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="flex items-center gap-x-5 justify-between mt-5">
+                <button class="w-full text-center">
+                    <a href="/login">
+                        ورود
+                    </a>
+                </button>
+                <button class="primary-btn w-full">
+                    <a href="/chat">شروع گفتگو</a>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="hero relative container mt-32">
+        <div class="absolute -top-8 right-0 w-full md:w-150 h-150 md:h-150 bg-[#f97316]/14 -z-1 blur-[150px] rounded-full"></div>
+        <div class="grid grid-cols-1 lg:flex items-center justify-between w-full gap-4">
+            <div class="flex-1">
+                <div class="flex items-center justify-center gap-x-1.5 w-42 px-3 py-2 rounded-full bg-[#F97316]/7 text-[#fdba74] border border-[#F97316]/22 select-none">
+                    <svg class="size-4">
+                        <use href="#sparkles"></use>
+                    </svg>
+                    <span class="text-[11px]">نسل تازه گفتگوی هوشمند</span>
+                </div>
+                <div class="mt-7">
+                    <h2 class="font-RokhExtraBold text-4xl/12 md:text-6xl/19 max-w-70">فکر کن. بپرس. کشف کن.</h2>
+                    <p class="mt-4 text-[#aaaab1] text-base md:text-xl max-w-120">فونیکسا دستیار هوشمند تو برای عبور از
+                        محدودیت‌هاست.
+                        از پاسخ به پیچیده‌ترین پرسش‌ها تا خلق ایده‌های تازه،
+                        همه‌چیز فقط به اندازه یک گفتگو با تو فاصله داره.</p>
+                </div>
+                <div class="mt-6 flex items-center gap-x-5">
+                    <button class="primary-btn">
+                        <a href="/chat" class="flex items-center gap-x-3">
+                            <span class="text-sm md:text-base">گفتگو با فونیکسا</span>
+                            <svg class="size-6">
+                                <use href="#arrow-long-left"></use>
+                            </svg>
+                        </a>
+                    </button>
+                </div>
+                <div class="mt-12 flex items-center gap-x-5">
+                    <div class="flex items-center gap-x-1">
+                        <div class="avatar">+</div>
+                        <div class="avatar">ع</div>
+                        <div class="avatar">س</div>
+                        <div class="avatar">م</div>
+                    </div>
+                    <div>
+                        <span class="text-[#77777f] text-xs"><strong
+                                class="text-[#e4e4e7] font-medium">24+ هزار</strong> ذهن خلاق همین حالا با فونیکسا گفتگو می‌کنن.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 relative">
+                <div class="relative max-h-170 max-w-170 lg:w-auto lg:h-auto mx-auto">
+                    <svg class="hero-icon" viewBox="0 0 440 440">
+                        <defs>
+                            <radialGradient id="orbFill" cx="36%" cy="28%">
+                                <stop offset="0" stop-color="#ffb16c"></stop>
+                                <stop offset=".22" stop-color="#f97316"></stop>
+                                <stop offset=".58" stop-color="#43190b"></stop>
+                                <stop offset="1" stop-color="#070707"></stop>
+                            </radialGradient>
+                            <linearGradient id="orangeLine" x1="40" y1="30" x2="390" y2="410">
+                                <stop stop-color="#fed7aa"></stop>
+                                <stop offset=".28" stop-color="#f97316"></stop>
+                                <stop offset="1" stop-color="#7c2d12"></stop>
+                            </linearGradient>
+                            <filter id="orbGlow">
+                                <feGaussianBlur stdDeviation="7" result="blur"></feGaussianBlur>
+                                <feMerge>
+                                    <feMergeNode in="blur"></feMergeNode>
+                                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <circle cx="220" cy="220" r="122" fill="url(#orbFill)" opacity=".94"></circle>
+                        <ellipse cx="220" cy="220" rx="161" ry="61" fill="none" stroke="url(#orangeLine)"
+                                 stroke-width="2.2" transform="rotate(-24 220 220)" filter="url(#orbGlow)"></ellipse>
+                        <ellipse cx="220" cy="220" rx="151" ry="72" fill="none" stroke="#f97316" stroke-opacity=".38"
+                                 stroke-width="1.3" transform="rotate(58 220 220)"></ellipse>
+                        <path d="M113 267c46-25 48-107 110-127 47-15 78 31 105 63M124 173c37 3 72 28 75 70 3 44 34 63 80 77M176 107c5 37 42 61 77 54 39-8 63 18 70 55M155 332c23-38 57-50 91-28 31 20 66 1 80-32"
+                              fill="none" stroke="url(#orangeLine)" stroke-width="2" stroke-linecap="round"></path>
+                        <g fill="#ffd4b0" filter="url(#orbGlow)">
+                            <circle cx="113" cy="267" r="4"></circle>
+                            <circle cx="124" cy="173" r="4"></circle>
+                            <circle cx="176" cy="107" r="4"></circle>
+                            <circle cx="155" cy="332" r="4"></circle>
+                            <circle cx="328" cy="203" r="4"></circle>
+                            <circle cx="279" cy="320" r="4"></circle>
+                        </g>
+                        <path d="M153 168c43-55 132-62 177 2-17-23-46-30-71-23-32 10-47 40-87 42Z" fill="#fff"
+                              opacity=".12"></path>
+                        <circle cx="220" cy="220" r="92" fill="none" stroke="#fff" stroke-opacity=".08"></circle>
+                    </svg>
+                    <div>
+                        <div class="float-card flex items-center gap-x-3 -right-1 top-[120px] xs:top-37.5 xs:right-7.5 lg:-right-12.5">
+                            <div class="bg-orange-600/10 text-[#fdba74] p-2.5 rounded-lg text-xs md:text-sm">
+                                تو
+                            </div>
+                            <p class="max-w-41 text-xs md:text-sm">یه مسیر خلاقانه برای
+                                این ایده بهم پیشنهاد بده.</p>
+                        </div>
+                        <div class="float-card left-6 top-10 sm:top-24 sm:left-20 lg:-left-2.5 sm:top-32.25">
+                            <div class="flex items-center justify-end gap-x-2">
+                                <div class="w-1 25 h-1 25 rounded-full bg-[#555]"></div>
+                                <div class="w-1 25 h-1 25 rounded-full bg-[#555]"></div>
+                                <div class="w-1 25 h-1 25 rounded-full bg-[#555]"></div>
+                            </div>
+                            <div class="mt-2.5">
+                                <code dir="ltr" class="text-[#c3c3c8] text-xs md:text-sm">
+                                    <b class="text-[#f97316]">const</b>
+                                    future =
+                                    <em class="text-[#fbba8c]">create</em>();
+                                </code>
+                                <code dir="ltr" class="text-[#c3c3c8] block mt-0.5 text-xs md:text-sm">
+                                    future.<em class="text-[#f97316] text-xs md:text-sm">build</em>();
+                                </code>
+                            </div>
+                        </div>
+                        <div class="float-card -bottom-2.5 left-0 xs:bottom-16 xs:left-10 lg:-left-0.5 sm:bottom-27.5 w-52">
+                            <div class="flex items-center gap-x-2 text-xs md:text-sm text-[#f97316]">
+                                <svg class="size-4">
+                                    <use href="#sparkles"></use>
+                                </svg>
+                                <span class="text-xs">فونیکسا</span>
+                            </div>
+                            <p class="mt-1 text-xs font-DanaMedium">این مسیر سه ایده جذاب داره...</p>
+                            <div class="mt-2.5 space-y-2">
+                                <div class="w-full h-1 rounded-full bg-[#343434]"></div>
+                                <div class="w-full h-1 rounded-full bg-[#343434]"></div>
+                                <div class="w-1/2 h-1 rounded-full bg-[#343434]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="circle absolute top-30 right-32.5"></div>
+                    <div class="circle absolute bottom-[90px] left-[124px]"></div>
+                    <div class="circle absolute bottom-[170px] right-[80px] mx-auto"></div>
+                    <div class="circle absolute top-[118px] left-[64px] mx-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<main>
+    <section id="intro" class="intro py-36 border-b border-b-[#111]"
+             style="background: radial-gradient(circle at 50% 10%, #f9731612, #0000 24%);">
+        <div class="container">
+            <!--  Header  -->
+            <div class="flex-center flex-col">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-6 h-px bg-[#FB923C]"></div>
+                    <span class="text-[#FB923C] text-xs font-DanaMedium">چرا فونیکسا</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl text-center md:text-4xl font-RokhBold">هوشمندی، وقتی ارزشمنده که واقعاً به کارت
+                        بیاد.</h3>
+                    <p class="mt-4 text-[#A1A1AA] text-base md:text-lg text-center">ما پیچیدگی هوش مصنوعی رو پشت یک
+                        تجربه ساده، سریع
+                        و انسانی پنهان کردیم.</p>
+                </div>
+            </div>
+            <!--  Content  -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-24">
+                <div class="feature-card">
+                    <div class="flex justify-end mb-1">
+                        <span class="text-[#4a4a4f] text-[11px]">01</span>
+                    </div>
+                    <div class="relative flex-center">
+                        <div class="size-54 rounded-full border border-dashed border-white/9"></div>
+                        <div style="box-shadow: 0 1px 10px rgba(249, 115, 22, 0.1)"
+                             class="absolute size-42 rounded-full border border-[#F97316]/15"></div>
+                        <div class="absolute size-31 rounded-full border border-dashed border-white/9"></div>
+                        <div style="background: linear-gradient(145deg, rgb(62, 29, 11), rgb(22, 16, 12))"
+                             class="absolute flex-center w-18 h-18 rounded-2xl border border-[#F97316]/30">
+                            <svg class="size-7 text-[#F97316]">
+                                <use href="#bolt"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="my-6">
+                        <p class="text-base">همیشه آماده پاسخگویی</p>
+                        <p class="mt-2 text-[#85858E] text-[13px] max-h-15">
+                            هر زمان که ایده یا سؤالی داری، فونیکسا بدون وقفه کنارته.
+                        </p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="flex justify-end mb-1">
+                        <span class="text-[#4a4a4f] text-[11px]">02</span>
+                    </div>
+                    <div class="relative flex-center">
+                        <div class="size-54 rounded-full border border-dashed border-white/9"></div>
+                        <div style="box-shadow: 0 1px 10px rgba(249, 115, 22, 0.1)"
+                             class="absolute size-42 rounded-full border border-[#F97316]/15"></div>
+                        <div class="absolute size-31 rounded-full border border-dashed border-white/9"></div>
+                        <div style="background: linear-gradient(145deg, rgb(62, 29, 11), rgb(22, 16, 12)); border-radius: 50% 50% 50% 14px;"
+                             class="absolute flex-center w-18 h-18 rounded-full border border-[#F97316]/30 -rotate-7">
+                            <svg class="text-[#F97316]" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4Z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="my-6">
+                        <p class="text-base">تعامل هوشمند و طبیعی</p>
+                        <p class="mt-2 text-[#85858E] text-[13px] max-h-15">
+                            گفتگویی روان، دقیق و نزدیک به شیوه فکر کردن خودت.
+                        </p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="flex justify-end mb-1">
+                        <span class="text-[#4a4a4f] text-[11px]">03</span>
+                    </div>
+                    <div class="relative flex-center">
+                        <div class="size-54 rounded-full border border-dashed border-white/9"></div>
+                        <div style="box-shadow: 0 1px 10px rgba(249, 115, 22, 0.1)"
+                             class="absolute size-42 rounded-full border border-[#F97316]/15"></div>
+                        <div class="absolute size-31 rounded-full border border-dashed border-white/9"></div>
+                        <div style="background: linear-gradient(145deg, rgb(62, 29, 11), rgb(22, 16, 12))"
+                             class="absolute flex-center w-18 h-18 rounded-2xl border border-[#F97316]/30">
+                            <svg class="text-[#F97316]" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4.3 17a9 9 0 1 1 15.4 0"></path>
+                                <path d="m12 12 4-4M7 17h10"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="my-6">
+                        <p class="text-base">سرعت در رسیدن به نتیجه
+                        </p>
+                        <p class="mt-2 text-[#85858E] text-[13px] max-h-15">
+                            از سؤال تا پاسخ کاربردی، بدون مسیرهای پیچیده و اتلاف وقت.
+                        </p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="flex justify-end mb-1">
+                        <span class="text-[#4a4a4f] text-[11px]">04</span>
+                    </div>
+                    <div class="relative flex-center">
+                        <div class="size-54 rounded-full border border-dashed border-white/9"></div>
+                        <div style="box-shadow: 0 1px 10px rgba(249, 115, 22, 0.1)"
+                             class="absolute size-42 rounded-full border border-[#F97316]/15"></div>
+                        <div class="absolute size-31 rounded-full border border-dashed border-white/9"></div>
+                        <div style="background: linear-gradient(145deg, rgb(62, 29, 11), rgb(22, 16, 12))"
+                             class="absolute flex-center w-25 h-18 rounded-full border border-[#F97316]/30">
+                            <svg class="text-[#F97316]" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18.2 8.2c-2.5 0-4.3 2.2-6.2 4.2-1.9 2-3.7 4.2-6.2 4.2a4.6 4.6 0 1 1 0-9.2c2.5 0 4.3 2.2 6.2 4.2 1.9 2 3.7 4.2 6.2 4.2a3.8 3.8 0 1 0 0-7.6Z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="my-6">
+                        <p class="text-base">یک دستیار، کاربردهای بی‌نهایت</p>
+                        <p class="mt-2 text-[#85858E] text-[13px] max-h-15">
+                            یادگیری، برنامه‌نویسی، ایده‌پردازی و هر چیزی که می‌سازی.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="features" class="features py-32 bg-[#080808]">
+        <div class="container">
+            <!--  Header  -->
+            <div class="flex-center flex-col">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-6 h-px bg-[#FB923C]"></div>
+                    <span class="text-[#FB923C] text-xs font-DanaMedium">قابلیت‌ها</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl text-center md:text-4xl font-RokhBold">بیشتر از یک چت‌بات ساده</h3>
+                    <p class="mt-4 text-[#A1A1AA] text-base md:text-lg text-center">فونیکسا ابزارهای هوشمندی رو در
+                        اختیارت قرار می‌ده تا ایده‌هات رو به نتیجه تبدیل کنی.</p>
+                </div>
+            </div>
+            <!--  Content  -->
+            <div class="mt-18 md:mt-20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-6 gap-x-5">
+                    <div class="group bg-[#101010] border border-white/9 rounded-3xl p-6 transition-all ease-in duration-250 hover:-translate-y-1">
+                        <div class="flex items-center gap-x-4">
+                            <div class="flex-center p-2.5 rounded-xl transition-all ease-in duration-250 bg-[#F97316]/10 group-hover:bg-[#F97316]">
+                                <svg class="size-6 transition-all ease-in duration-250 text-[#F97316] group-hover:text-[#431407]">
+                                    <use href="#chat-bubble-oval-left"></use>
+                                </svg>
+                            </div>
+                            <span class="font-DanaMedium">گفتگو با مدل های هوش مصنوعی</span>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-[#A1A1AA]">سؤال‌هات رو مطرح کن و موضوعات رو از زاویه‌های تازه بررسی کن</p>
+                        </div>
+                    </div>
+                    <div class="group bg-[#101010] border border-white/9 rounded-3xl p-6 transition-all ease-in duration-250 hover:-translate-y-1">
+                        <div class="flex items-center gap-x-4">
+                            <div class="flex-center p-2.5 rounded-xl transition-all ease-in duration-250 bg-[#F97316]/10 group-hover:bg-[#F97316]">
+                                <svg class="size-6 transition-all ease-in duration-250 text-[#F97316] group-hover:text-[#431407]">
+                                    <use href="#code-bracket"></use>
+                                </svg>
+                            </div>
+                            <span class="font-DanaMedium">برنامه‌نویسی</span>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-[#A1A1AA]">کدهات رو بررسی کن، خطاها رو پیدا کن و راه‌حل‌های تازه بساز</p>
+                        </div>
+                    </div>
+                    <div class="group bg-[#101010] border border-white/9 rounded-3xl p-6 transition-all ease-in duration-250 hover:-translate-y-1">
+                        <div class="flex items-center gap-x-4">
+                            <div class="flex-center p-2.5 rounded-xl transition-all ease-in duration-250 bg-[#F97316]/10 group-hover:bg-[#F97316]">
+                                <svg class="size-6 transition-all ease-in duration-250 text-[#F97316] group-hover:text-[#431407]">
+                                    <use href="#light-bulb"></use>
+                                </svg>
+                            </div>
+                            <span class="font-DanaMedium">خلق محتوا</span>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-[#A1A1AA]">ایده‌هات رو توسعه بده و به نوشته‌هایی جذاب و منسجم تبدیل کن.</p>
+                        </div>
+                    </div>
+                    <div class="group bg-[#101010] border border-white/9 rounded-3xl p-6 transition-all ease-in duration-250 hover:-translate-y-1">
+                        <div class="flex items-center gap-x-4">
+                            <div class="flex-center p-2.5 rounded-xl transition-all ease-in duration-250 bg-[#F97316]/10 group-hover:bg-[#F97316]">
+                                <svg class="size-6 transition-all ease-in duration-250 text-[#F97316] group-hover:text-[#431407]">
+                                    <use href="#academic-cap"></use>
+                                </svg>
+                            </div>
+                            <span class="font-DanaMedium">یادگیری</span>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-[#A1A1AA]">مفاهیم پیچیده رو ساده‌تر بفهم و عمیق‌تر یاد بگیر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="models py-32 bg-[#050505]">
+        <div class="container">
+            <!--  Header  -->
+            <div class="flex-center flex-col">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-6 h-px bg-[#FB923C]"></div>
+                    <span class="text-[#FB923C] text-xs font-DanaMedium">مدل‌ها</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl text-center md:text-4xl font-RokhBold">مدل های هوش مصنوعی</h3>
+                </div>
+            </div>
+            <!--  Content  -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 bg-[#0B0B0B] border border-white/9 rounded-3xl transition-all ease-in duration-200 hover:bg-white/4 cursor-pointer">
+                    <div class="flex items-center gap-x-3">
+                        <div>
+                            <img loading="lazy" class="w-12 h-12 rounded-full" src="./images/chatgpt-icon.png"
+                                 alt="ChatGPT">
+                        </div>
+                        <div>
+                            <p class="font-DanaDemiBold">ChatGPT / GPT</p>
+                            <p class="text-[#A1A1A1] mt-0.5 text-xs">چت جی پی تی فارسی — GPT-6.2 آسترا</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-[#A1A1A1] text-sm/6">آشنایی با ChatGPT و مدل‌های GPT؛ گفتگو، نوشتن و برنامه‌نویسی
+                            به فارسی با GPT-6.2 Astra (آسترا)</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-[#0B0B0B] border border-white/9 rounded-3xl transition-all ease-in duration-200 hover:bg-white/4 cursor-pointer">
+                    <div class="flex items-center gap-x-3">
+                        <div>
+                            <img loading="lazy" class="w-12 h-12 rounded-full" src="./images/gemini-pro.png"
+                                 alt="ChatGPT">
+                        </div>
+                        <div>
+                            <p class="font-DanaDemiBold">Gemini</p>
+                            <p class="text-[#A1A1A1] mt-0.5 text-xs">جمینی — هوش مصنوعی گوگل</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-[#A1A1A1] text-sm/6">گفتگو، یادگیری و تحلیل متن و تصویر به فارسی با جمینای
+                            (Gemini) گوگل</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-[#0B0B0B] border border-white/9 rounded-3xl transition-all ease-in duration-200 hover:bg-white/4 cursor-pointer">
+                    <div class="flex items-center gap-x-3">
+                        <div>
+                            <img loading="lazy" class="w-12 h-12 rounded-full" src="./images/deepseek.jpeg"
+                                 alt="ChatGPT">
+                        </div>
+                        <div>
+                            <p class="font-DanaDemiBold">DeepSeek</p>
+                            <p class="text-[#A1A1A1] mt-0.5 text-xs">هوش مصنوعی دیپ سیک</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-[#A1A1A1] text-sm/6">دسترسی فارسی به مدل‌های دیپ سیک برای گفتگو، تحلیل و
+                            کدنویسی</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-[#0B0B0B] border border-white/9 rounded-3xl transition-all ease-in duration-200 hover:bg-white/4 cursor-pointer">
+                    <div class="flex items-center gap-x-3">
+                        <div>
+                            <img loading="lazy" class="w-12 h-12 rounded-full" src="./images/claude.png" alt="ChatGPT">
+                        </div>
+                        <div>
+                            <p class="font-DanaDemiBold">Claude</p>
+                            <p class="text-[#A1A1A1] mt-0.5 text-xs">کلود — دستیار نوشتن و کدنویسی</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-[#A1A1A1] text-sm/6">کلود — دستیار نوشتن و کدنویسی</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-[#0B0B0B] border border-white/9 rounded-3xl transition-all ease-in duration-200 hover:bg-white/4 cursor-pointer">
+                    <div class="flex items-center gap-x-3">
+                        <div>
+                            <img loading="lazy" class="w-12 h-12 rounded-full" src="./images/gemini-banana.png"
+                                 alt="ChatGPT">
+                        </div>
+                        <div>
+                            <p class="font-DanaDemiBold">Nano Banana</p>
+                            <p class="text-[#A1A1A1] mt-0.5 text-xs">نانو بنانا — ساخت و ویرایش عکس</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-[#A1A1A1] text-sm/6">ساخت تصویر با پرامپت فارسی و ویرایش عکس‌های موجود با مدل‌های
+                            نانو بنانا گوگل</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-[#0B0B0B] border border-white/9 rounded-3xl transition-all ease-in duration-200 hover:bg-white/4 cursor-pointer">
+                    <div class="flex items-center gap-x-3">
+                        <div>
+                            <img loading="lazy" class="w-12 h-12 rounded-full" src="./images/qwen.jpeg" alt="ChatGPT">
+                        </div>
+                        <div>
+                            <p class="font-DanaDemiBold">Qwen</p>
+                            <p class="text-[#A1A1A1] mt-0.5 text-xs">هوش مصنوعی Qwen</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-[#A1A1A1] text-sm/6">پرسش‌وپاسخ، ایده‌پردازی و تولید محتوا به فارسی با Qwen</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="pricing py-32 bg-[#080808]" id="pricing">
+        <div class="container">
+            <!--  Header  -->
+            <div class="flex-center flex-col">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-6 h-px bg-[#FB923C]"></div>
+                    <span class="text-[#FB923C] text-xs font-DanaMedium">تعرفه‌ها</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl text-center md:text-4xl font-RokhBold">پلن خودت رو پیدا کن</h3>
+                    <p class="mt-4 text-[#A1A1AA] text-base md:text-lg text-center">از اولین گفتگو تا استفاده حرفه‌ای،
+                        یک انتخاب متناسب با نیازت داشته باش.</p>
+                </div>
+            </div>
+            <!--  Content  -->
+            <div class="mt-22 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div style="background: linear-gradient(145deg, rgb(17, 17, 17), rgb(11, 11, 11))"
+                     class="relative p-6 border border-white/9 rounded-3xl h-142 md:h-[578px]">
+                    <div class="flex-center flex-col">
+                        <div class="text-center">
+                            <h6 class="text-3xl font-RokhBold">اکو</h6>
+                        </div>
+                        <div class="mt-6">
+                            <div class="flex items-end gap-x-2 mb-2">
+                                <p class="text-4xl font-DanaDemiBold">219</p>
+                                <span class="text-[#A1A1A1]">تومان</span>
+                            </div>
+                            <span class="text-[#A1A1A1] text-xs">ماهانه</span>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">اکانت اختصاصی با فعالسازی اتومات در لحظه</p>
+
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">مناسب استفاده محدود از ChatGPT Plus</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">تولید تصویر با GPT-Image-2، آپلود فایل، جست‌وجو در
+                                    اینترنت، ساخت فایل</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <button class="primary-btn w-full cursor-pointer">
+                            خرید بسته
+                        </button>
+                    </div>
+                </div>
+                <div style="background: linear-gradient(145deg, rgb(17, 17, 17), rgb(11, 11, 11))"
+                     class="relative p-6 border border-white/9 rounded-3xl h-142 md:h-[578px]">
+
+                    <div class="flex-center flex-col">
+                        <div class="text-center">
+                            <h6 class="text-3xl font-RokhBold">پلاس</h6>
+                        </div>
+                        <div class="mt-6">
+                            <div class="flex items-end gap-x-2 mb-2">
+                                <p class="text-4xl font-DanaDemiBold">539</p>
+                                <span class="text-[#A1A1A1]">تومان</span>
+                            </div>
+                            <span class="text-[#A1A1A1] text-xs">ماهانه</span>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">مناسب استفاده روزمره از ChatGPT Plus</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">تمامی امکانات بسته اکو
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">گفتگو با مدل‌های پیشرفته Claude Sonnet, Gemini Pro,
+                                    Grok Pro و Perplexity</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">گفتگوی پیشرفته صوتی</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">عدم نمایش تبلیغات</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">تولید تصویر، آپلود فایل، جست‌وجو در اینترنت، ساخت
+                                    فایل</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">کاوش عمیق (Deep Research)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 right-6 bottom-6">
+                        <button class="primary-btn w-full cursor-pointer">
+                            خرید بسته
+                        </button>
+                    </div>
+                </div>
+                <div style="background: linear-gradient(145deg, rgb(17, 17, 17), rgb(11, 11, 11))"
+                     class="relative p-6 border border-white/9 rounded-3xl h-142 md:h-[578px]">
+                    <div class="flex-center flex-col">
+                        <div class="text-center">
+                            <h6 class="text-3xl font-RokhBold">پرو</h6>
+                        </div>
+                        <div class="mt-6">
+                            <div class="flex items-end gap-x-2 mb-2">
+                                <p class="text-4xl font-DanaDemiBold">1,699</p>
+                                <span class="text-[#A1A1A1]">تومان</span>
+                            </div>
+                            <span class="text-[#A1A1A1] text-xs">ماهانه</span>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">مناسب برای استفاده تخصصی</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">تمامی امکانات بسته‌ی پلاس</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">محدودیت‌های آزادتر برای ارسال پیام و تولید تصویر</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">سرعت بالاتر در پاسخدهی</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">تولید تصویر با کیفیت بیشتر</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">دسترسی به GPT-Astra پیشرفته‌ترین مدل OpenAI</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">دسترسی به Claude Opus</p>
+                            </div>
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-6 h-6 bg-[#29160C] rounded-full flex-center shrink-0">
+                                    <svg class="size-3.5 text-[#FB923C]">
+                                        <use href="#check"></use>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-[#AAAAAA]">تولید موسیقی</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 right-6 bottom-6">
+                        <button class="primary-btn w-full cursor-pointer">
+                            خرید بسته
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="steps py-32 bg-[#050505]">
+        <div class="container">
+            <!--  Header  -->
+            <div class="flex-center flex-col">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-6 h-px bg-[#FB923C]"></div>
+                    <span class="text-[#FB923C] text-xs font-DanaMedium">شروع</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl text-center md:text-4xl font-RokhBold">شروع یک تجربه هوشمند، فقط در سه قدم</h3>
+                </div>
+            </div>
+            <!--  Content  -->
+            <div id="stepsWrapper"
+                 class="mt-22 flex items-center justify-between flex-col md:flex-row gap-12 w-full relative">
+                <div class="flex-center flex-col">
+                    <div style="background: radial-gradient(circle, rgb(60, 26, 10), rgb(16, 16, 16) 65%)"
+                         class="w-20.5 h-20.5 flex-center text-[#FB923C] text-lg border border-[#F97316]/35 rounded-full step-circle z-10">
+                        1
+                    </div>
+                    <div class="mt-6 text-center">
+                        <span class="text-[10px] text-[#6C6C72]">قدم اول</span>
+                        <p class="text-sm md:text-base mt-4 mb-2 font-DanaMedium">وارد فونیکسا شو.</p>
+                        <span class="text-xs text-[#74747B]">حساب خودت رو در چند ثانیه بساز.</span>
+                    </div>
+                </div>
+                <svg class="size-7 text-orange-600 md:hidden">
+                    <use href="#arrow-long-down"></use>
+                </svg>
+                <div class="h-px bg-white/9 absolute top-10.5 left-30 right-30 hidden md:block">
+                    <div class="absolute right-0 left-0 h-full w-0 bg-orange-600 shadow-[0_3px_10px_#EA580C] step-devide transition-main"></div>
+                </div>
+                <div class="flex-center flex-col">
+                    <div style="background: radial-gradient(circle, rgb(60, 26, 10), rgb(16, 16, 16) 65%)"
+                         class="w-20.5 h-20.5 flex-center text-[#FB923C] text-lg border border-[#F97316]/35 rounded-full step-circle z-10">
+                        2
+                    </div>
+                    <div class="mt-6 text-center">
+                        <span class="text-[10px] text-[#6C6C72]">قدم دوم</span>
+                        <p class="text-sm md:text-base mt-4 mb-2 font-DanaMedium">سؤال یا ایده‌ات رو مطرح کن.</p>
+                        <span class="text-xs text-[#74747B]">درست مثل یک گفتگوی طبیعی بنویس.</span>
+                    </div>
+                </div>
+                <svg class="size-7 text-orange-600 md:hidden">
+                    <use href="#arrow-long-down"></use>
+                </svg>
+                <div class="flex-center flex-col">
+                    <div style="background: radial-gradient(circle, rgb(60, 26, 10), rgb(16, 16, 16) 65%)"
+                         class="w-20.5 h-20.5 flex-center text-[#FB923C] text-lg border border-[#F97316]/35 rounded-full step-circle z-10">
+                        3
+                    </div>
+                    <div class="mt-6 text-center">
+                        <span class="text-[10px] text-[#6C6C72]">قدم سوم</span>
+                        <p class="text-sm md:text-base mt-4 mb-2 font-DanaMedium">پاسخ بگیر و ادامه بده.</p>
+                        <span class="text-xs text-[#74747B]">عمیق‌تر شو و ایده‌ات رو کامل کن.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="faq" class="faq py-32 bg-[#080808]">
+        <div class="container">
+            <!--  Header  -->
+            <div class="flex-center flex-col">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-6 h-px bg-[#FB923C]"></div>
+                    <span class="text-[#FB923C] text-xs font-DanaMedium">سوالات متداول</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl text-center md:text-4xl font-RokhBold">سوالاتی که شاید برات پیش اومده</h3>
+                </div>
+            </div>
+            <!--  Content  -->
+            <div class="mt-26 flex-center flex-col max-w-170 mx-auto space-y-7">
+                <div>
+                    <div x-data="{isOpen: false}" class="w-full pb-7 transition-main">
+                        <button @click="isOpen = !isOpen"
+                                class="flex items-center justify-between w-full cursor-pointer transition-main">
+                            <span class="flex items-center gap-x-3 font-DanaMedium">
+                                    <i class="text-[10px] text-[#54545A] font-Dana not-italic">01</i>
+                                    فونیکسا چیه و چه کاری انجام می‌ده؟
+                                </span>
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                                    <use href="#plus"></use>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
+                             :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
+                            <p class="text-[#8C8C93]">فونیکسا یک دستیار هوش مصنوعی پیشرفته است که در یادگیری،
+                                ایده‌پردازی، تولید محتوا، برنامه‌نویسی و حل مسئله همراه شماست.</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-white/9 transition-main"></div>
+                </div>
+                <div class="w-full">
+                    <div x-data="{isOpen: false}" class="w-full pb-7 transition-main">
+                        <button @click="isOpen = !isOpen"
+                                class="flex items-center justify-between w-full cursor-pointer transition-main">
+                            <span class="flex items-center gap-x-3 font-DanaMedium">
+                            <i class="text-[10px] text-[#54545A] font-Dana not-italic">02</i>
+                                آیا استفاده از فونیکسا رایگانه؟
+                            </span>
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                                    <use href="#plus"></use>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
+                             :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
+                            <p class="text-[#8C8C93]">بله، می‌تونی با پلن رایگان شروع کنی و هر زمان به امکانات بیشتر نیاز داشتی، پلنت رو ارتقا بدی.</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-white/9 transition-main"></div>
+                </div>
+                <div class="w-full">
+                    <div x-data="{isOpen: false}" class="w-full pb-7 transition-main">
+                        <button @click="isOpen = !isOpen"
+                                class="flex items-center justify-between w-full cursor-pointer transition-main">
+                            <span class="flex items-center gap-x-3 font-DanaMedium">
+                            <i class="text-[10px] text-[#54545A] font-Dana not-italic">03</i>
+                                چطور می‌تونم از فونیکسا استفاده کنم؟
+                            </span>
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                                    <use href="#plus"></use>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
+                             :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
+                            <p class="text-[#8C8C93]">کافیه حساب کاربری بسازی، وارد فضای گفتگو بشی و سؤال یا ایده‌ات رو به زبان طبیعی مطرح کنی.</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-white/9 transition-main"></div>
+                </div>
+                <div class="w-full">
+                    <div x-data="{isOpen: false}" class="w-full pb-7 transition-main">
+                        <button @click="isOpen = !isOpen"
+                                class="flex items-center justify-between w-full cursor-pointer transition-main">
+                            <span class="flex items-center gap-x-3 font-DanaMedium">
+                            <i class="text-[10px] text-[#54545A] font-Dana not-italic">04</i>
+                              آیا فونیکسا برای برنامه‌نویسی مناسبه؟
+                            </span>
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                                    <use href="#plus"></use>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
+                             :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
+                            <p class="text-[#8C8C93]">بله، فونیکسا می‌تونه کد بنویسه، خطاها رو تحلیل کنه، مفاهیم فنی رو توضیح بده و راه‌حل‌های بهینه پیشنهاد کنه.</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-white/9 transition-main"></div>
+                </div>
+                <div class="w-full">
+                    <div x-data="{isOpen: false}" class="w-full pb-7 transition-main">
+                        <button @click="isOpen = !isOpen"
+                                class="flex items-center justify-between w-full cursor-pointer transition-main">
+                            <span class="flex items-center gap-x-3 font-DanaMedium">
+                            <i class="text-[10px] text-[#54545A] font-Dana not-italic">05</i>
+                              آیا گفتگوهای من ذخیره می‌شن؟
+                            </span>
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                                    <use href="#plus"></use>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
+                             :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
+                            <p class="text-[#8C8C93]">تاریخچه گفتگوها برای دسترسی بعدی در حساب شما نگهداری می‌شود و کنترل حذف آن همیشه در اختیار شماست.</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-white/9 transition-main"></div>
+                </div>
+                <div class="w-full">
+                    <div x-data="{isOpen: false}" class="w-full pb-7 transition-main">
+                        <button @click="isOpen = !isOpen"
+                                class="flex items-center justify-between w-full cursor-pointer transition-main">
+                            <span class="flex items-center gap-x-3 font-DanaMedium">
+                            <i class="text-[10px] text-[#54545A] font-Dana not-italic">06</i>
+                              چطور می‌تونم پلن اشتراکم رو ارتقا بدم؟
+                            </span>
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                                    <use href="#plus"></use>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
+                             :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
+                            <p class="text-[#8C8C93]">از بخش حساب کاربری وارد مدیریت اشتراک شو و پلن مناسب رو انتخاب کن؛ ارتقا بلافاصله اعمال می‌شه.</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-white/9 transition-main"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+<footer class="bg-[#050505] text-white border-t border-white/10">
+    <div class="container px-6 pt-16 pb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-14">
+            <!-- Brand -->
+            <div class="lg:col-span-2">
+                <a href="#" class="inline-flex items-center gap-2 mb-5">
+                    <div class="w-9 h-9 rounded-xl bg-orange-500 flex items-center justify-center">
+                        <i class="fa-solid fa-sparkles text-black"></i>
+                        <svg class="size-5 text-black">
+                            <use href="#sparkles"></use>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-RokhBold">فونیکسا</span>
+                </a>
+                <p class="text-gray-400 text-sm leading-8 max-w-sm">
+                    برای پرسیدن، کشف کردن و ساختن.
+                    فضایی هوشمند برای ایده‌هایی که منتظر شکل گرفتنن.
+                </p>
+                <div class="flex items-center gap-3 mt-7">
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m21 3-7.2 18-4-8-8-4 19-6Z"/>
+                            <path d="M9.8 13 21 3"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="3" width="18" height="18" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
+                        <svg class="size-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-DanaDemiBold text-white mb-6">دسترسی سریع</h3>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li>
+                        <a href="/" class="hover:text-orange-500 transition">خانه</a>
+                    </li>
+                    <li>
+                        <a href="#features" class="hover:text-orange-500 transition">قابلیت‌ها</a>
+                    </li>
+                    <li>
+                        <a href="#pricing" class="hover:text-orange-500 transition">تعرفه‌ها</a>
+                    </li>
+                    <li>
+                        <a href="/about-us" class="hover:text-orange-500 transition">درباره ما</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h3 class="font-DanaDemiBold text-white mb-6">راهنما و پشتیبانی</h3>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li>
+                        <a href="#faq" class="hover:text-orange-500 transition">سؤالات متداول</a>
+                    </li>
+                    <li>
+                        <a href="/terms" class="hover:text-orange-500 transition">قوانین و مقررات</a>
+                    </li>
+                    <li>
+                        <a href="#" class="hover:text-orange-500 transition">حریم خصوصی</a>
+                    </li>
+                    <li>
+                        <a href="/contact-us" class="hover:text-orange-500 transition">ارتباط با ما</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-gray-500 text-center">
+                © 2026 PHONIXA. تمامی حقوق محفوظ است.
+            </p>
+            <a href="#" class="flex items-center gap-2 text-xs text-gray-400 hover:text-orange-500 transition">
+                بازگشت به بالا
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                    <path fill-rule="evenodd" d="M10 18a.75.75 0 0 1-.75-.75V4.66L7.3 6.76a.75.75 0 0 1-1.1-1.02l3.25-3.5a.75.75 0 0 1 1.1 0l3.25 3.5a.75.75 0 1 1-1.1 1.02l-1.95-2.1v12.59A.75.75 0 0 1 10 18Z" clip-rule="evenodd" />
+                </svg>
+            </a>
+        </div>
+
+    </div>
+</footer>
+
+<script src="./scripts/app.js" type="module"></script>
+<script>
+    const $ = document;
+    const stepsWrapper = $.getElementById("stepsWrapper");
+    const stepDevide = $.querySelector(".step-devide");
+    let progressValue = 0;
+    let interval;
+
+    function animateProgress(target) {
+        clearInterval(interval);
+
+        interval = setInterval(() => {
+            if (progressValue === target) {
+                clearInterval(interval);
+                return;
+            }
+
+            progressValue += progressValue < target ? 1 : -1;
+
+            stepDevide.style.width = `${progressValue}%`;
+        }, 32);
+    }
+
+    stepsWrapper.addEventListener("mouseenter", () => {
+        animateProgress(100);
+    });
+
+    stepsWrapper.addEventListener("mouseleave", () => {
+        animateProgress(0);
+    });
+</script>
+</body>
 </html>
