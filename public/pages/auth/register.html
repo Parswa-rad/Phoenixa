@@ -188,7 +188,7 @@
 
 <div
 
-        class="w-full md:w-120 bg-[#0B0B0B] backdrop-blur-2xl rounded-3xl p-6">
+        class="w-full md:w-120 bg-[#131313] backdrop-blur-2xl rounded-3xl p-6">
     <div class="flex-center flex-col select-none">
         <h1 class="text-center text-xl md:text-2xl text-orange-600 font-RokhBold">فونیکسا</h1>
         <div class="mt-2 text-center">
@@ -201,7 +201,7 @@
     <form @submit.prevent="registerUser()" class="mt-8 form">
         <div>
             <div class="mt-4">
-                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                <div class="w-full py-3 px-4 rounded-2xl bg-[#202020] flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
                     <input @blur="touched.name = true; validateName()" @input="if(touched.name) validateName()" x-model="name" type="text" class="w-full outline-0 text-sm md:text-base" autofocus autocomplete="off" name="name" placeholder="نام">
                     <svg class="size-6 text-gray-400 cursor-pointer">
                         <use href="#user"></use>
@@ -210,7 +210,7 @@
                 <div x-show="errors.name" x-text="touched.name && errors.name" class="err-mess text-red-500 mt-2 mr-2 font-DanaMedium text-xs md:text-sm transition-main animate-pulse"></div>
             </div>
             <div class="mt-4">
-                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                <div class="w-full py-3 px-4 rounded-2xl bg-[#202020] flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
                     <input x-model="username" @blur="touched.username = true; validateUsername()" @input="if(touched.username) validateUsername()" type="text" class="w-full outline-0 text-sm md:text-base" autocomplete="off" name="username" placeholder="نام کاربری">
                     <svg class="size-6 text-gray-400 cursor-pointer">
                         <use href="#at-symbol"></use>
@@ -219,7 +219,7 @@
                 <div x-show="errors.username" x-text="touched.username && errors.username" class="err-mess text-red-500 mt-2 mr-2 font-DanaMedium text-xs md:text-sm transition-main animate-pulse"></div>
             </div>
             <div class="mt-4">
-                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                <div class="w-full py-3 px-4 rounded-2xl bg-[#202020] flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
                     <input x-model="email" @blur="touched.email = true; validateEmail()" @input="if(touched.email) validateEmail()" type="email" class="w-full outline-0 text-sm md:text-base placeholder:text-gray-400" autocomplete="off" name="emailUser" id="emailInput" placeholder="ایمیل">
                     <svg class="size-6 text-gray-400">
                         <use href="#envelope"></use>
@@ -228,7 +228,7 @@
                 <div x-show="errors.email" x-text="touched.email && errors.email" class="err-mess text-red-500 mt-2 mr-2 font-DanaMedium text-xs md:text-sm transition-main animate-pulse"></div>
             </div>
             <div class="mt-4">
-                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                <div class="w-full py-3 px-4 rounded-2xl bg-[#202020] flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
                     <input x-model="password" @blur="touched.password = true; validatePassword()" @input="if(touched.password) validatePassword()" :type="isHiddenPassword ? 'password' : 'text'" class="w-full outline-0 text-sm md:text-base" autocomplete="off" name="password" id="passwordInput" placeholder="رمز عبور">
                     <svg @click="isHiddenPassword = !isHiddenPassword" class="size-6 text-gray-400 cursor-pointer">
                         <use :href="isHiddenPassword ? '#eye-slash' : '#eye'"></use>

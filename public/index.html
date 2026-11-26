@@ -86,31 +86,30 @@
 
 </svg>
 <header x-data="{
-                   isOpen: false
-                }" class="pb-44">
-    <nav x-data="{
-                    user : '',
-                    baseURL: 'https://nvpr6lb2-3000.euw.devtunnels.ms',
-                    isLogin: false,
-                    async isUserLogin() {
-                        const response = await fetch(`${this.baseURL}/api/auth/me`,{
+                   isOpen: false,
+                   user : '',
+                   baseURL: 'https://nvpr6lb2-3000.euw.devtunnels.ms',
+                   isLogin: false,
+                   async isUserLogin() {
+                       const response = await fetch(`${this.baseURL}/api/auth/me`,{
                             credentials : 'include',
                             headers: { 'Content-Type' : 'application/json' }
                         });
 
-                        const data = await response.json();
+                       const data = await response.json();
 
-                        if (!response.ok) {
-                            this.isLogin = false;
-                            return false;
-                        }
+                       if (!response.ok) {
+                           this.isLogin = false;
+                           return false;
+                       }
 
-                        this.user = data;
+                       this.user = data;
 
-                        this.isLogin = true;
-                        return true;
+                       this.isLogin = true;
+                       return true;
                     }
-                }" class="fixed right-5 left-5 max-w-7xl mx-auto top-5 z-1000">
+                }" x-init="isUserLogin()" class="pb-44">
+    <nav class="fixed right-5 left-5 max-w-7xl mx-auto top-5 z-1000">
         <div class="hidden md:flex items-center justify-between px-9 py-4 bg-white/2 backdrop-blur-3xl rounded-full border border-[#ffffff1a]">
             <div>
                 <h1 class="font-RokhBold text-2xl lg:text-[26px]/8">فونیکسا</h1>
@@ -141,7 +140,7 @@
             </div>
             <div>
                 <div class="flex-center">
-                    <button class="primary-btn" x-init="isUserLogin()">
+                    <button class="primary-btn">
                         <template x-if="isLogin">
                             <div class="relative">
                                 <div>
@@ -202,7 +201,7 @@
             </div>
             <div class="mt-6">
                 <div class="flex-center">
-                    <button class="primary-btn w-full" x-init="isUserLogin()">
+                    <button class="primary-btn w-full">
                         <template x-if="isLogin">
                             <div>
                                 <div>
@@ -240,9 +239,9 @@
                         از پاسخ به پیچیده‌ترین پرسش‌ها تا خلق ایده‌های تازه،
                         همه‌چیز فقط به اندازه یک گفتگو با تو فاصله داره.</p>
                 </div>
-                <div class="mt-6 flex items-center gap-x-5">
+                <div class="mt-6">
                     <button class="primary-btn">
-                        <a href="/chat" class="flex items-center gap-x-3">
+                        <a :href="isLogin ? '/pages/chat/chat.html' : '/pages/auth/login.html'" class="flex items-center gap-x-3">
                             <span class="text-sm md:text-base">گفتگو با فونیکسا</span>
                             <svg class="size-6">
                                 <use href="#arrow-long-left"></use>
