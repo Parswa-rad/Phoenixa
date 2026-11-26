@@ -1,5 +1,5 @@
 
-# 🧠 Phoenix AI
+# 🧠 Phoenixa
 
 **Phoenix AI** is an AI-powered chatbot designed to provide an interactive and intelligent conversational experience through a modern, ChatGPT-inspired interface.
 
@@ -33,19 +33,19 @@
 ## 📁 Project Structure
 
 ```text
-PhoenixAI/
+Phoenixa/
 ├── controllers/
+├── middleware/
 ├── models/
-├── routes/
 ├── public/
-│   ├── css/
-│   ├── js/
-│   └── index.html
-├── config/
-├── .env.example
-├── .gitignore
+├── routes/
+├── utils/
+├── validators/
+├── views/
+├── app.js
+├── server.js
 ├── package.json
-└── server.js
+└── vite.config.ts
 ```
 
 ## ⚙️ Installation
