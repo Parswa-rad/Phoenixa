@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fa-IR" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/styles/output.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <title>Register Page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .failed > .icon {
+            background: rgba(251, 44, 54, 0.1);
+        }
+
+        .failed .icon > svg {
+            color: rgb(251, 44, 54);
+        }
+
+        .success .icon {
+            background: rgb(34, 197, 94, 10%);
+        }
+
+        .success .icon > svg {
+            color: rgb(34, 197, 94);
+        }
+    </style>
+</head>
+<body x-data="{
+    name :'',
+    username: '',
+    password: '',
+    email: '',
+    errors: {name :'', username: '', email: '', password: ''},
+    isHiddenPassword: true,
+    touched: {
+        name: false,
+        username: false,
+        email: false,
+        password: false
+    },
+    isSubmit: false,
+    baseURL : 'https://nvpr6lb2-3000.euw.devtunnels.ms',
+    toast: {title: '', status: '', iconHref: '', caption : ''},
+    isShowToast: false,
+
+    validateName() {
+        if (this.name.length < 3) {
+            this.errors.name = 'نام باید حداقل 3 حرف داشته باشد';
+            return false;
+        } else if (this.name.length > 16) {
+            this.errors.name = 'نام باید حداکثر 16 حرف داشته باشد';
+            return false;
+        }
+            this.errors.name = '';
+            return true;
+    },
+
+    validateUsername() {
+        if (this.username.length < 6) {
+            this.errors.username = 'نام کاربری باید حداقل 6 حرف داشته باشد';
+            return false;
+        } else if (this.username.length > 22) {
+            this.errors.username = 'نام کاربری باید حداکثر 22 حرف داشته باشد';
+            return false;
+        }
+        this.errors.username = '';
+        return true;
+    },
+
+    validateEmail() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+        if (!emailRegex.test(this.email)) {
+            this.errors.email = 'لطفا ایمیل را به درستی وارد نمایید. مثال: example@gmail.com';
+            return false;
+        }
+        this.errors.email = '';
+        return true;
+    },
+
+    validatePassword() {
+        if (this.password.length < 8) {
+            this.errors.password = 'رمزعبور باید حداقل 8 حرف داشته باشد';
+            return false;
+        } else if (this.password.length > 22) {
+            this.errors.password = 'رمزعبور باید حداکثر 22 داشته باشد';
+            return false;
+        }
+        this.errors.password = '';
+        return true;
+    },
+
+    isFormInvalid() {
+        return (
+            this.name.length < 3 ||
+            this.name.length > 16 ||
+            this.username.length < 6 ||
+            this.username.length > 22 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email) ||
+            this.password.length < 8 ||
+            this.password.length > 22
+        );
+    },
+
+    createToast(title, caption, status, iconHref) {
+      this.toast.title = title;
+      this.toast.caption = caption;
+      this.toast.status = status;
+      this.toast.iconHref = iconHref;
+    },
+
+    async registerUser() {
+        this.isSubmit = true;
+        try {
+        const response = await fetch(`${this.baseURL}/api/auth/register`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                name: this.name,
+                username: this.username,
+                email: this.email,
+                password: this.password
+            })
+        });
+
+        this.isShowToast = true;
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            this.createToast('خطا', data.message, 'failed', '#x-circle');
+            setTimeout(() => {
+                this.isShowToast = false;
+                this.isSubmit = false;
+            }, 1500)
+            return;
+        }
+
+        this.createToast('موفق', data.message, 'success', '#check-circle');
+
+        setTimeout(() => {
+            this.isShowToast = false;
+            this.isSubmit = false;
+            window.location.href = '/index.html';
+        }, 1500);
+
+    } catch (error) {
+        console.error(error);
+        this.createToast('خطا', 'ارتباط با سرور برقرار نشد', 'failed', '#x-circle');
+        this.isShowToast = true;
+
+    } finally {
+        this.isSubmit = false;
+    }
+    }
+}"
+        class="bg-[#050505] font-Dana flex-center h-screen mx-auto text-sm text-[#FAFAFA] px-4">
+<svg class="hidden">
+    <symbol id="phone" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"></path>
+    </symbol>
+    <symbol id="envelope" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"></path>
+    </symbol>
+    <symbol id="eye" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
+    </symbol>
+    <symbol id="eye-slash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"></path>
+    </symbol>
+    <symbol id="user" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"></path>
+    </symbol>
+    <symbol id="x-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z" clip-rule="evenodd"></path>
+    </symbol>
+    <symbol id="check-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+        <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"></path>
+    </symbol>
+    <symbol id="at-symbol" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" />
+    </symbol>
+</svg>
+
+
+<div
+
+        class="w-full md:w-120 bg-[#0B0B0B] backdrop-blur-2xl rounded-3xl p-6">
+    <div class="flex-center flex-col select-none">
+        <h1 class="text-center text-xl md:text-2xl text-orange-600 font-RokhBold">فونیکسا</h1>
+        <div class="mt-2 text-center">
+            <p class="md:text-lg text-[#F5F5F5]">فونیکس | مرز میان ایده و واقعیت</p>
+        </div>
+        <div class="mt-4">
+            <p class="text-sm md:text-base">حساب کاربری دارید؟ <a href="/pages/auth/login.html" class="text-orange-500 underline">ورود</a></p>
+        </div>
+    </div>
+    <form @submit.prevent="registerUser()" class="mt-8 form">
+        <div>
+            <div class="mt-4">
+                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                    <input @blur="touched.name = true; validateName()" @input="if(touched.name) validateName()" x-model="name" type="text" class="w-full outline-0 text-sm md:text-base" autofocus autocomplete="off" name="name" placeholder="نام">
+                    <svg class="size-6 text-gray-400 cursor-pointer">
+                        <use href="#user"></use>
+                    </svg>
+                </div>
+                <div x-show="errors.name" x-text="touched.name && errors.name" class="err-mess text-red-500 mt-2 mr-2 font-DanaMedium text-xs md:text-sm transition-main animate-pulse"></div>
+            </div>
+            <div class="mt-4">
+                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                    <input x-model="username" @blur="touched.username = true; validateUsername()" @input="if(touched.username) validateUsername()" type="text" class="w-full outline-0 text-sm md:text-base" autocomplete="off" name="username" placeholder="نام کاربری">
+                    <svg class="size-6 text-gray-400 cursor-pointer">
+                        <use href="#at-symbol"></use>
+                    </svg>
+                </div>
+                <div x-show="errors.username" x-text="touched.username && errors.username" class="err-mess text-red-500 mt-2 mr-2 font-DanaMedium text-xs md:text-sm transition-main animate-pulse"></div>
+            </div>
+            <div class="mt-4">
+                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                    <input x-model="email" @blur="touched.email = true; validateEmail()" @input="if(touched.email) validateEmail()" type="email" class="w-full outline-0 text-sm md:text-base placeholder:text-gray-400" autocomplete="off" name="emailUser" id="emailInput" placeholder="ایمیل">
+                    <svg class="size-6 text-gray-400">
+                        <use href="#envelope"></use>
+                    </svg>
+                </div>
+                <div x-show="errors.email" x-text="touched.email && errors.email" class="err-mess text-red-500 mt-2 mr-2 font-DanaMedium text-xs md:text-sm transition-main animate-pulse"></div>
+            </div>
+            <div class="mt-4">
+                <div class="w-full py-3 px-4 rounded-2xl bg-white/2 flex items-center justify-between transition-main border-2 border-transparent focus-within:border-orange-600">
+                    <input x-model="password" @blur="touched.password = true; validatePassword()" @input="if(touched.password) validatePassword()" :type="isHiddenPassword ? 'password' : 'text'" class="w-full outline-0 text-sm md:text-base" autocomplete="off" name="password" id="passwordInput" placeholder="رمز عبور">
+                    <svg @click="isHiddenPassword = !isHiddenPassword" class="size-6 text-gray-400 cursor-pointer">
+                        <use :href="isHiddenPassword ? '#eye-slash' : '#eye'"></use>
+                    </svg>
+                </div>
+                <div x-show="errors.password" x-text="touched.password && errors.password" class="err-mess text-red-500 mt-2 mr-2 font-DanaMedium text-xs md:text-sm transition-main animate-pulse">رمز عبور باید حداقل 8 کاراکتر داشته باشد</div>
+            </div>
+        </div>
+        <div class="mt-6">
+            <button :disabled="isFormInvalid() || isSubmit" type="submit" class="w-full h-12 px-4 text-center rounded-xl bg-linear-135 from-orange-500 to-orange-600 cursor-pointer transition-main hover:shadow-[0_2px_16px_#ea580c90] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-orange-500 active:scale-90">
+                <template x-if="isSubmit">
+                    <div class="flex-center">
+                        <div class="flex gap-x-3">
+                            <div style="width: 12px; height: 12px; background: #D1D5DB; border-radius: 100%" class="animate-pulse"></div>
+                            <div style="width: 12px; height: 12px; background: #D1D5DB; border-radius: 100%" class="animate-[pulse_1s_ease-in-out_infinite_0.1s]"></div>
+                            <div style="width: 12px; height: 12px; background: #D1D5DB; border-radius: 100%" class="animate-[pulse_1s_ease-in-out_infinite_0.2s]"></div>
+                        </div>
+                    </div>
+                </template>
+                <template x-if="!isSubmit">
+                    <span>ثبت نام</span>
+                </template>
+            </button>
+        </div>
+    </form>
+</div>
+
+<div :class="isShowToast ? `left-0 ${toast.status}` :  '-left-100 invisible opacity-0'" class="flex items-center gap-x-4 fixed top-14 right-0 -left-100 mx-auto bg-white/5 rounded-xl py-3 px-4 w-84 transition-all duration-250 failed">
+    <div class="icon w-12 h-12 rounded-full flex-center">
+        <svg class="size-6">
+            <use :href=`${toast.iconHref}`></use>
+        </svg>
+    </div>
+    <div class="select-none space-y-0.5">
+        <p x-text="toast.title"></p>
+        <span x-text="toast.caption" class="text-gray-400 text-xs md:text-sm"></span>
+    </div>
+</div>
+
+<script src="/scripts/app.js" type="module"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

@@ -3,14 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="/styles/output.css">
+    <link rel="stylesheet" href="/styles/main.css">
     <title>Phonixa</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="font-Dana bg-background text-[#fafafa] text-sm">
 <svg class="hidden">
     <symbol id="arrow-long-left" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor" class="size-6">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18"/>
+    </symbol>
+    <symbol id="user" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"></path>
     </symbol>
     <symbol id="bars-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor" class="size-6">
@@ -81,7 +88,29 @@
 <header x-data="{
                    isOpen: false
                 }" class="pb-44">
-    <nav class="fixed right-5 left-5 max-w-7xl mx-auto top-5 z-1000">
+    <nav x-data="{
+                    user : '',
+                    baseURL: 'https://nvpr6lb2-3000.euw.devtunnels.ms',
+                    isLogin: false,
+                    async isUserLogin() {
+                        const response = await fetch(`${this.baseURL}/api/auth/me`,{
+                            credentials : 'include',
+                            headers: { 'Content-Type' : 'application/json' }
+                        });
+
+                        const data = await response.json();
+
+                        if (!response.ok) {
+                            this.isLogin = false;
+                            return false;
+                        }
+
+                        this.user = data;
+
+                        this.isLogin = true;
+                        return true;
+                    }
+                }" class="fixed right-5 left-5 max-w-7xl mx-auto top-5 z-1000">
         <div class="hidden md:flex items-center justify-between px-9 py-4 bg-white/2 backdrop-blur-3xl rounded-full border border-[#ffffff1a]">
             <div>
                 <h1 class="font-RokhBold text-2xl lg:text-[26px]/8">فونیکسا</h1>
@@ -110,17 +139,24 @@
                     </li>
                 </ul>
             </div>
-            <div class="flex items-center gap-x-3 lg:gap-x-5">
-                <div>
-                    <button>
-                        <a class="text-[#c4c4c8] transition-main hover:text-[#f97316]" href="/login">ورود</a>
-                    </button>
-                </div>
-                <div>
-                    <button class="primary-btn">
-                        <a href="/chat">
-                            شروع گفتگو
-                        </a>
+            <div>
+                <div class="flex-center">
+                    <button class="primary-btn" x-init="isUserLogin()">
+                        <template x-if="isLogin">
+                            <div class="relative">
+                                <div>
+                                    <a class="flex items-center gap-x-3" href="/chat">
+                                        <svg class="size-5">
+                                            <use href="#user"></use>
+                                        </svg>
+                                        حساب کاربری
+                                    </a>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="!isLogin">
+                            <a href="pages/auth/login.html">ورود | ثبت نام</a>
+                        </template>
                     </button>
                 </div>
             </div>
@@ -164,15 +200,26 @@
                     </li>
                 </ul>
             </div>
-            <div class="flex items-center gap-x-5 justify-between mt-5">
-                <button class="w-full text-center">
-                    <a href="/login">
-                        ورود
-                    </a>
-                </button>
-                <button class="primary-btn w-full">
-                    <a href="/chat">شروع گفتگو</a>
-                </button>
+            <div class="mt-6">
+                <div class="flex-center">
+                    <button class="primary-btn w-full" x-init="isUserLogin()">
+                        <template x-if="isLogin">
+                            <div>
+                                <div>
+                                    <a class="flex-center gap-x-3" href="/chat">
+                                        <svg class="size-5">
+                                            <use href="#user"></use>
+                                        </svg>
+                                        حساب کاربری
+                                    </a>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="!isLogin">
+                            <a href="pages/auth/login.html">ورود | ثبت نام</a>
+                        </template>
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
@@ -634,12 +681,12 @@
                         <div class="text-center">
                             <h6 class="text-3xl font-RokhBold">اکو</h6>
                         </div>
-                        <div class="mt-6">
+                        <div class="mt-6 flex-center flex-col">
                             <div class="flex items-end gap-x-2 mb-2">
                                 <p class="text-4xl font-DanaDemiBold">219</p>
                                 <span class="text-[#A1A1A1]">تومان</span>
                             </div>
-                            <span class="text-[#A1A1A1] text-xs">ماهانه</span>
+                            <span class="text-[#A1A1A1] text-xs text-center">ماهانه</span>
                         </div>
                     </div>
                     <div class="mt-8">
@@ -680,17 +727,16 @@
                 </div>
                 <div style="background: linear-gradient(145deg, rgb(17, 17, 17), rgb(11, 11, 11))"
                      class="relative p-6 border border-white/9 rounded-3xl h-142 md:h-[578px]">
-
                     <div class="flex-center flex-col">
                         <div class="text-center">
                             <h6 class="text-3xl font-RokhBold">پلاس</h6>
                         </div>
-                        <div class="mt-6">
+                        <div class="mt-6 flex-center flex-col">
                             <div class="flex items-end gap-x-2 mb-2">
                                 <p class="text-4xl font-DanaDemiBold">539</p>
                                 <span class="text-[#A1A1A1]">تومان</span>
                             </div>
-                            <span class="text-[#A1A1A1] text-xs">ماهانه</span>
+                            <span class="text-[#A1A1A1] text-xs text-center">ماهانه</span>
                         </div>
                     </div>
                     <div class="mt-8">
@@ -768,12 +814,12 @@
                         <div class="text-center">
                             <h6 class="text-3xl font-RokhBold">پرو</h6>
                         </div>
-                        <div class="mt-6">
+                        <div class="mt-6 flex-center flex-col">
                             <div class="flex items-end gap-x-2 mb-2">
                                 <p class="text-4xl font-DanaDemiBold">1,699</p>
                                 <span class="text-[#A1A1A1]">تومان</span>
                             </div>
-                            <span class="text-[#A1A1A1] text-xs">ماهانه</span>
+                            <span class="text-[#A1A1A1] text-xs text-center">ماهانه</span>
                         </div>
                     </div>
                     <div class="mt-8">
@@ -935,8 +981,10 @@
                                     <i class="text-[10px] text-[#54545A] font-Dana not-italic">01</i>
                                     فونیکسا چیه و چه کاری انجام می‌ده؟
                                 </span>
-                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
-                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'"
+                                  class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''"
+                                     class="size-4 transition-main duration-300">
                                     <use href="#plus"></use>
                                 </svg>
                             </span>
@@ -957,15 +1005,18 @@
                             <i class="text-[10px] text-[#54545A] font-Dana not-italic">02</i>
                                 آیا استفاده از فونیکسا رایگانه؟
                             </span>
-                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
-                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'"
+                                  class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''"
+                                     class="size-4 transition-main duration-300">
                                     <use href="#plus"></use>
                                 </svg>
                             </span>
                         </button>
                         <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
                              :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
-                            <p class="text-[#8C8C93]">بله، می‌تونی با پلن رایگان شروع کنی و هر زمان به امکانات بیشتر نیاز داشتی، پلنت رو ارتقا بدی.</p>
+                            <p class="text-[#8C8C93]">بله، می‌تونی با پلن رایگان شروع کنی و هر زمان به امکانات بیشتر
+                                نیاز داشتی، پلنت رو ارتقا بدی.</p>
                         </div>
                     </div>
                     <div class="w-full h-px bg-white/9 transition-main"></div>
@@ -978,15 +1029,18 @@
                             <i class="text-[10px] text-[#54545A] font-Dana not-italic">03</i>
                                 چطور می‌تونم از فونیکسا استفاده کنم؟
                             </span>
-                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
-                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'"
+                                  class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''"
+                                     class="size-4 transition-main duration-300">
                                     <use href="#plus"></use>
                                 </svg>
                             </span>
                         </button>
                         <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
                              :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
-                            <p class="text-[#8C8C93]">کافیه حساب کاربری بسازی، وارد فضای گفتگو بشی و سؤال یا ایده‌ات رو به زبان طبیعی مطرح کنی.</p>
+                            <p class="text-[#8C8C93]">کافیه حساب کاربری بسازی، وارد فضای گفتگو بشی و سؤال یا ایده‌ات رو
+                                به زبان طبیعی مطرح کنی.</p>
                         </div>
                     </div>
                     <div class="w-full h-px bg-white/9 transition-main"></div>
@@ -999,15 +1053,18 @@
                             <i class="text-[10px] text-[#54545A] font-Dana not-italic">04</i>
                               آیا فونیکسا برای برنامه‌نویسی مناسبه؟
                             </span>
-                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
-                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'"
+                                  class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''"
+                                     class="size-4 transition-main duration-300">
                                     <use href="#plus"></use>
                                 </svg>
                             </span>
                         </button>
                         <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
                              :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
-                            <p class="text-[#8C8C93]">بله، فونیکسا می‌تونه کد بنویسه، خطاها رو تحلیل کنه، مفاهیم فنی رو توضیح بده و راه‌حل‌های بهینه پیشنهاد کنه.</p>
+                            <p class="text-[#8C8C93]">بله، فونیکسا می‌تونه کد بنویسه، خطاها رو تحلیل کنه، مفاهیم فنی رو
+                                توضیح بده و راه‌حل‌های بهینه پیشنهاد کنه.</p>
                         </div>
                     </div>
                     <div class="w-full h-px bg-white/9 transition-main"></div>
@@ -1020,15 +1077,18 @@
                             <i class="text-[10px] text-[#54545A] font-Dana not-italic">05</i>
                               آیا گفتگوهای من ذخیره می‌شن؟
                             </span>
-                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
-                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'"
+                                  class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''"
+                                     class="size-4 transition-main duration-300">
                                     <use href="#plus"></use>
                                 </svg>
                             </span>
                         </button>
                         <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
                              :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
-                            <p class="text-[#8C8C93]">تاریخچه گفتگوها برای دسترسی بعدی در حساب شما نگهداری می‌شود و کنترل حذف آن همیشه در اختیار شماست.</p>
+                            <p class="text-[#8C8C93]">تاریخچه گفتگوها برای دسترسی بعدی در حساب شما نگهداری می‌شود و
+                                کنترل حذف آن همیشه در اختیار شماست.</p>
                         </div>
                     </div>
                     <div class="w-full h-px bg-white/9 transition-main"></div>
@@ -1041,15 +1101,18 @@
                             <i class="text-[10px] text-[#54545A] font-Dana not-italic">06</i>
                               چطور می‌تونم پلن اشتراکم رو ارتقا بدم؟
                             </span>
-                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'" class="flex-center w-7 h-7 border rounded-full transition-main">
-                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''" class="size-4 transition-main duration-300">
+                            <span :class="isOpen ? 'border-[#6B3115] bg-[#21130C]' : 'border-[#303034] hover:bg-white/2'"
+                                  class="flex-center w-7 h-7 border rounded-full transition-main">
+                                <svg :class="isOpen ? 'text-[#FB923C] rotate-45' : ''"
+                                     class="size-4 transition-main duration-300">
                                     <use href="#plus"></use>
                                 </svg>
                             </span>
                         </button>
                         <div class="m-0 h-0 opacity-0 invisible transition-main duration-300"
                              :class="isOpen ? 'mt-8 h-auto opacity-100 visible transition-main duration-300' : 'm-0 h-0 opacity-0 invisible transition-main duration-300'">
-                            <p class="text-[#8C8C93]">از بخش حساب کاربری وارد مدیریت اشتراک شو و پلن مناسب رو انتخاب کن؛ ارتقا بلافاصله اعمال می‌شه.</p>
+                            <p class="text-[#8C8C93]">از بخش حساب کاربری وارد مدیریت اشتراک شو و پلن مناسب رو انتخاب کن؛
+                                ارتقا بلافاصله اعمال می‌شه.</p>
                         </div>
                     </div>
                     <div class="w-full h-px bg-white/9 transition-main"></div>
@@ -1058,8 +1121,6 @@
         </div>
     </section>
 </main>
-
-
 <footer class="bg-[#050505] text-white border-t border-white/10">
     <div class="container px-6 pt-16 pb-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-14">
@@ -1079,20 +1140,24 @@
                     فضایی هوشمند برای ایده‌هایی که منتظر شکل گرفتنن.
                 </p>
                 <div class="flex items-center gap-3 mt-7">
-                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="#"
+                       class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
                             <path d="m21 3-7.2 18-4-8-8-4 19-6Z"/>
                             <path d="M9.8 13 21 3"/>
                         </svg>
                     </a>
-                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
+                    <a href="#"
+                       class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <rect x="3" y="3" width="18" height="18" rx="5"/>
                             <circle cx="12" cy="12" r="4"/>
                             <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
                         </svg>
                     </a>
-                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
+                    <a href="#"
+                       class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500/40 transition">
                         <svg class="size-5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z">
                             </path>
@@ -1146,15 +1211,17 @@
             <a href="#" class="flex items-center gap-2 text-xs text-gray-400 hover:text-orange-500 transition">
                 بازگشت به بالا
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                    <path fill-rule="evenodd" d="M10 18a.75.75 0 0 1-.75-.75V4.66L7.3 6.76a.75.75 0 0 1-1.1-1.02l3.25-3.5a.75.75 0 0 1 1.1 0l3.25 3.5a.75.75 0 1 1-1.1 1.02l-1.95-2.1v12.59A.75.75 0 0 1 10 18Z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd"
+                          d="M10 18a.75.75 0 0 1-.75-.75V4.66L7.3 6.76a.75.75 0 0 1-1.1-1.02l3.25-3.5a.75.75 0 0 1 1.1 0l3.25 3.5a.75.75 0 1 1-1.1 1.02l-1.95-2.1v12.59A.75.75 0 0 1 10 18Z"
+                          clip-rule="evenodd"/>
                 </svg>
             </a>
         </div>
 
     </div>
 </footer>
-
 <script src="./scripts/app.js" type="module"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <script>
     const $ = document;
     const stepsWrapper = $.getElementById("stepsWrapper");

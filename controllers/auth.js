@@ -14,11 +14,13 @@ exports.register = async (req, res, next) => {
 
     const { name, username, email, password } = req.body;
 
-    const emailExiting = await usersModel.findOne({ email });
+    const identifier = await usersModel.findOne({
+      $or: [{ email }, { username }],
+    });
 
-    if (emailExiting) {
+    if (identifier) {
       return res.status(409).json({
-        message: "کاربری با این ایمیل وجود دارد",
+        message: "کاربری با این ایمیل یا نام کاربری وجود دارد",
       });
     }
 
@@ -38,15 +40,17 @@ exports.register = async (req, res, next) => {
 
     res.cookie("token", accessToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      secure: true,
+      sameSite: "none",
       maxAge: 1000 * 60 * 60 * 24 * 7,
+      path: "/",
     });
 
     res.status(201).json({
       message: "با موفقیت حساب کاربری ایجاد شد",
     });
   } catch (err) {
+    res.status(409).json(err);
     next(err);
   }
 };
