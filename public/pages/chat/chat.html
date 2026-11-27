@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fa-IR" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/styles/output.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <title>Chat Page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body class="font-Dana text-sm text-[#F5F5F5] bg-[#050505] flex">
+<!--  Icons  -->
+<svg class="hidden">
+    <symbol id="plus" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </symbol>
+    <symbol id="magnifying-glass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+    </symbol>
+    <symbol id="ellipsis-horizontal" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+    </symbol>
+    <symbol id="cog-6-tooth" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+    </symbol>
+    <symbol id="sparkles" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/>
+    </symbol>
+    <symbol id="chevron-down" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+    </symbol>
+
+</svg>
+
+<!--  App Header  -->
+<header class="w-92">
+    <aside class="fixed right-0 top-0 bottom-0 h-full w-72 bg-[#0B0B0B] border-l border-[#1e1e1e] py-6 px-4 z-100">
+        <div class="flex items-center gap-x-3">
+            <div style="background: linear-gradient(145deg, rgb(33, 17, 8), rgb(13, 11, 10) 65%); font-family: 'Nunito'; font-weight: 700"
+                 class="w-11 h-11 border border-[#F97316]/25 rounded-xl flex-center text-[#F97316] font-bold tracking-widest select-none">
+                Ph
+            </div>
+            <p class="text-2xl font-RokhBold">فونیکسا</p>
+        </div>
+        <div class="mt-6">
+            <div>
+                <button style="background: linear-gradient(100deg, rgba(249, 115, 22, 0.18), rgba(234, 88, 12, 0.07))" class="w-full flex items-center gap-x-3 border border-[#F97316]/35 rounded-xl transition-main hover:border-[#F97316]/60 text-white cursor-pointer shadow-[0_-1px_0_0_rgba(255, 255, 255, 0.04)] px-4 py-3">
+                    <svg class="size-5 text-[#F97316]">
+                        <use href="#plus"></use>
+                    </svg>
+                    گفتگوی جدید
+                </button>
+            </div>
+            <div class="mt-4 px-4 py-3 border border-[#202020] bg-[#0E0E0E] flex items-center gap-x-3 rounded-xl transition-main focus-within:border-[#F97316]/35 focus-within:shadow-[0_0_0_3px_rgba(249,115,22,0.05)] [&>svg]:text-[#646464] focus-within:[&>svg]:text-[#F97316]">
+                <svg class="size-5 transition-main">
+                    <use href="#magnifying-glass"></use>
+                </svg>
+                <input type="text" class="w-full outline-none placeholder:text-xs" placeholder="جستجو در گفتگوها....">
+            </div>
+        </div>
+        <div class="mt-6 overflow-y-scroll h-147.5">
+            <div>
+                <span class="text-xs text-[#555555]">اخیرا</span>
+            </div>
+            <div class="mt-4 space-y-2">
+                <div class="flex items-center justify-between group px-2.5 h-9.5 hover:bg-[#141414] rounded-lg transition-main">
+                    <a href="/:id" class="flex items-center gap-x-3">
+                        <div class="w-1 h-1 rounded-full bg-[#393939]"></div>
+                        <p class="text-[#888888] text-xs group-hover:text-[#d5d5d5] transition-main line-clamp-1 max-w-42.5">رفع مشکل کد Tailwind</p>
+                    </a>
+                    <div class="flex-center">
+                        <button>
+                            <svg class="size-5 text-[#888888] cursor-pointer">
+                                <use href="#ellipsis-horizontal"></use>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-6 left-4 right-4 mx-auto border-t border-[#1d1d1d] pt-4">
+            <div class="flex items-center justify-between">
+                <div class="flex item-center gap-x-3">
+                    <div style="background: linear-gradient(145deg, rgb(68, 32, 11), rgb(29, 17, 11))" class="w-9 h-9 flex-center text-[#FFD3B4] border border-[#613115] rounded-xl select-none">
+                        پ
+                    </div>
+                    <div>
+                        <strong class="block font-DanaDemiBold text-xs/3">پارسا راد</strong>
+                        <span class="text-[9px] text-[#F97316]">پلن حرفه ای</span>
+                    </div>
+                </div>
+                <div class="flex-center">
+                    <button class="flex-center cursor-pointer w-9.5 h-9.5 group transition-main duration-300 rounded-xl hover:bg-[#181818] shrink-0">
+                        <svg class="size-5 transition-main duration-300 group-hover:rotate-45 group-hover:text-[#eee] text-[#858585]">
+                            <use href="#cog-6-tooth"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+</header>
+<!--  App Main  -->
+<main class="w-full">
+    <header class="w-full px-7 h-17.5 bg-[#050505]/80 border-b border-[#181818] backdrop-blur-lg flex items-center justify-between">
+        <div>
+            <div></div>
+            <div>
+                <button class="h-10 w-37 px-2 bg-[#0C0C0C] border border-[#232323] rounded-xl flex items-center justify-between transition-main hover:bg-[#111111] hover:border-[#1C1713] cursor-pointer">
+                    <span class="flex items-center gap-x-2">
+                        <span class="flex-center w-7 h-7 rounded-lg bg-[#25150B]">
+                            <svg class="size-4 text-[#F97316]">
+                            <use href="#sparkles"></use>
+                        </svg>
+                        </span>
+                        <span class="flex flex-col items-start">
+                            <span class="text-[7px] text-[#6E6E6E]">مدل فعال</span>
+                            <strong class="text-[10px] text-[#DDDDDD]">PHONIXA 3.5</strong>
+                        </span>
+                    </span>
+                    <svg class="size-4 text-[#606060]">
+                        <use href="#chevron-down"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

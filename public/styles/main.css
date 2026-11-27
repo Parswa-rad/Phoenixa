@@ -32,13 +32,13 @@
 
 @theme {
     /* Fonts */
-    --font-Dana: "Dana";
-    --font-DanaMedium: "Dana Medium";
-    --font-DanaDemiBold: "Dana DemiBold";
-    --font-RokhBold: "Rokh Bold";
-    --font-RokhMedium: "Rokh Medium";
-    --font-RokhExtraBold: "Rokh ExtraBold";
-    --font-Arial : "Arial";
+    --font-Dana: "Dana", "Nunito";
+    --font-DanaMedium: "Dana Medium", "Nunito";
+    --font-DanaDemiBold: "Dana DemiBold", "Nunito";
+    --font-RokhBold: "Rokh Bold", "Nunito";
+    --font-RokhMedium: "Rokh Medium", "Nunito";
+    --font-RokhExtraBold: "Rokh ExtraBold", "Nunito";
+    --font-Nunito : "Nunito";
 
     /* Colors */
     --color-background: #050505;
