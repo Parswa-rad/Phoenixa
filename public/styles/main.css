@@ -220,7 +220,7 @@
     }
 
     .overlay {
-        @apply fixed inset-0 bg-black/50 blur-2xl z-9999 opacity-0 invisible;
+        @apply fixed inset-0 bg-black/50 blur-2xl z-999 transition-all ease-in duration-200;
     }
 
     .failed > .icon {
