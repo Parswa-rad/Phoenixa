@@ -6,6 +6,7 @@ const helmet = require("helmet");
 const authRouter = require("./routes/auth");
 const chatRouter = require("./routes/chat");
 const viewRouter = require("./views/view");
+const userRouter = require("./routes/user");
 const path = require("path");
 
 const app = express();
@@ -42,6 +43,7 @@ app.use(helmet({ contentSecurityPolicy: false }));
 // Routes
 app.use("/api/auth", authRouter);
 app.use("/api/chat", chatRouter);
+app.use("/api/users", userRouter);
 app.use("/", viewRouter);
 
 module.exports = app;

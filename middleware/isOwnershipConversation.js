@@ -6,14 +6,6 @@ module.exports = async (req, res, next) => {
     const { user } = req;
     const { id } = req.params;
 
-    const isValidID = isValidObjectId(id);
-
-    if (!isValidID) {
-      return res.status(409).json({
-        message: "آیدی نامعتبر است",
-      });
-    }
-
     const conversations = await conversationModel.findOne({
       _id: id,
       user: user._id,

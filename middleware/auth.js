@@ -12,7 +12,7 @@ exports.auth = async (req, res, next) => {
 
   const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
 
-  const user = await usersModel.findById(decoded.id);
+  const user = await usersModel.findById(decoded.id).select("-password");
 
   if (!user) {
     return res.status(404).json({
