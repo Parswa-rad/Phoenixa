@@ -239,4 +239,35 @@
         @apply text-green-500
     }
 
+    @keyframes fadeUp {
+        0% {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .chat-suggestion-card {
+        color: #d2d2d2;
+        text-align: right;
+        height: 105px;
+        width: 182px;
+        animation: fadeUp .5s calc(.2s + var(--delay)) both;
+        background: linear-gradient(145deg, #111, #0b0b0b);
+        border: 1px solid #222;
+        border-radius: 14px;
+        padding: 14px;
+        transition: all 200ms ease-in;
+        position: relative;
+        box-shadow: inset 0 1px #ffffff06;
+        cursor: pointer;
+    }
+
+    .chat-suggestion-card:hover {
+        background: linear-gradient(145deg, #17120f, #0c0c0c);
+    }
 }
