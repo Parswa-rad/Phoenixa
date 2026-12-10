@@ -19,6 +19,10 @@ const schema = mongoose.Schema(
       type: String,
       required: true,
     },
+    plan: {
+      type: String,
+      default: "عادی",
+    },
     role: {
       type: String,
       enum: ["USER", "ADMIN"],

@@ -128,6 +128,18 @@
         <path stroke-linecap="round" stroke-linejoin="round"
               d="M7.498 15.25H4.372c-1.026 0-1.945-.694-2.054-1.715a12.137 12.137 0 0 1-.068-1.285c0-2.848.992-5.464 2.649-7.521C5.287 4.247 5.886 4 6.504 4h4.016a4.5 4.5 0 0 1 1.423.23l3.114 1.04a4.5 4.5 0 0 0 1.423.23h1.294M7.498 15.25c.618 0 .991.724.725 1.282A7.471 7.471 0 0 0 7.5 19.75 2.25 2.25 0 0 0 9.75 22a.75.75 0 0 0 .75-.75v-.633c0-.573.11-1.14.322-1.672.304-.76.93-1.33 1.653-1.715a9.04 9.04 0 0 0 2.86-2.4c.498-.634 1.226-1.08 2.032-1.08h.384m-10.253 1.5H9.7m8.075-9.75c.01.05.027.1.05.148.593 1.2.925 2.55.925 3.977 0 1.487-.36 2.89-.999 4.125m.023-8.25c-.076-.365.183-.75.575-.75h.908c.889 0 1.713.518 1.972 1.368.339 1.11.521 2.287.521 3.507 0 1.553-.295 3.036-.831 4.398-.306.774-1.086 1.227-1.918 1.227h-1.053c-.472 0-.745-.556-.5-.96a8.95 8.95 0 0 0 .303-.54"/>
     </symbol>
+    <symbol id="chevron-left" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+    </symbol>
+    <symbol id="question-mark-circle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+    </symbol>
+    <symbol id="arrow-right-start-on-rectangle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+    </symbol>
+    <symbol id="user" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+    </symbol>
 
 </svg>
 <!--  App Header  -->
@@ -158,9 +170,20 @@
                 <input type="text" class="w-full outline-none placeholder:text-xs" placeholder="جستجو در گفتگوها....">
             </div>
         </div>
-        <div class="mt-6 overflow-y-auto h-147.5 relative">
+        <div x-data="{
+            baseURL: 'http://localhost:3000',
+            conversations: '',
+
+            async getConversations() {
+              const response = await fetch(`${this.baseURL}/api/chat/conversations`);
+
+              const data = await response.json();
+              this.conversations = data;
+            },
+        }" x-init="getConversations()"
+                class="mt-6 overflow-y-auto h-147.5 relative">
             <div>
-                <span class="text-xs text-[#555555]">اخیرا</span>
+                <span x-show="conversations.length" class="text-xs text-[#555555]">اخیرا</span>
             </div>
             <div x-data="{
                 activeMenu: false,
@@ -185,85 +208,171 @@
                     this.activeMenu = !this.activeMenu;
                 }
             }" class="mt-4 space-y-2">
-                <div class="flex items-center justify-between group px-2.5 h-9.5 hover:bg-[#141414] rounded-lg transition-main">
-                    <a href="/:id" class="flex items-center gap-x-3">
-                        <div class="w-1 h-1 rounded-full bg-[#393939]"></div>
-                        <p style="font-family: Nunito, Dana;"
-                           class="text-[#888888] text-xs group-hover:text-[#d5d5d5] transition-main line-clamp-1 max-w-42.5">
-                            رفع مشکل خطای Tailwindcss</p>
-                    </a>
-                    <div class="flex items-center gap-x-3">
-                        <div>
-                            <button class="flex-center">
-                                <svg class="size-4 text-[#888888]">
-                                    <use href="#pin"></use>
-                                </svg>
-                            </button>
-                        </div>
-                        <div @click.outside="activeMenu = false" class="flex-center relative">
-                            <button @click="openMenu($event)">
-                                <svg class="size-5 text-[#888888] cursor-pointer">
-                                    <use href="#ellipsis-horizontal"></use>
-                                </svg>
-                            </button>
-                            <div :style="`position: fixed; top: ${menuY}px; left: ${menuX}px`"
-                                 x-show="activeMenu" x-cloak x-transition
-                                 class="bg-[#121212] rounded-2xl p-4 space-y-1">
-                                <div>
-                                    <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer">
-                                        <svg class="size-5">
-                                            <use href="#pin"></use>
-                                        </svg>
-                                        سنجاق
-                                    </button>
-                                </div>
-                                <div>
-                                    <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer">
-                                        <svg class="size-5">
-                                            <use href="#pencil"></use>
-                                        </svg>
-                                        ویرایش عنوان
-                                    </button>
-                                </div>
-                                <div>
-                                    <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer">
-                                        <svg class="size-5">
-                                            <use href="#archive-box"></use>
-                                        </svg>
-                                        آرشیو گفتگو
-                                    </button>
-                                </div>
-                                <div>
-                                    <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer text-[#EF4444]">
-                                        <svg class="size-5">
-                                            <use href="#trash"></use>
-                                        </svg>
-                                        حذف
-                                    </button>
+                <template x-for="conversation in conversations">
+                    <div data-conversationId="conversation.id"
+                         class="flex items-center justify-between group px-2.5 h-9.5 hover:bg-[#141414] rounded-lg transition-main">
+                        <a href="/:id" class="flex items-center gap-x-3">
+                            <div class="w-1 h-1 rounded-full bg-[#393939]"></div>
+                            <p style="font-family: Nunito, Dana;"
+                               class="text-[#888888] text-xs group-hover:text-[#d5d5d5] transition-main line-clamp-1 max-w-42.5">
+                                رفع مشکل خطای Tailwindcss</p>
+                        </a>
+                        <div class="flex items-center gap-x-3">
+                            <div>
+                                <button class="flex-center">
+                                    <svg class="size-4 text-[#888888]">
+                                        <use href="#pin"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div @click.outside="activeMenu = false" class="flex-center relative">
+                                <button @click="openMenu($event)">
+                                    <svg class="size-5 text-[#888888] cursor-pointer">
+                                        <use href="#ellipsis-horizontal"></use>
+                                    </svg>
+                                </button>
+                                <div :style="`position: fixed; top: ${menuY}px; left: ${menuX}px`"
+                                     x-show="activeMenu" x-cloak x-transition
+                                     class="bg-[#121212] rounded-2xl p-4 space-y-1">
+                                    <div>
+                                        <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer">
+                                            <svg class="size-5">
+                                                <use href="#pin"></use>
+                                            </svg>
+                                            سنجاق
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer">
+                                            <svg class="size-5">
+                                                <use href="#pencil"></use>
+                                            </svg>
+                                            ویرایش عنوان
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer">
+                                            <svg class="size-5">
+                                                <use href="#archive-box"></use>
+                                            </svg>
+                                            آرشیو گفتگو
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button class="flex items-center gap-x-3 px-4 py-3 rounded-xl transition-main hover:bg-[#1A1A1A] w-full cursor-pointer text-[#EF4444]">
+                                            <svg class="size-5">
+                                                <use href="#trash"></use>
+                                            </svg>
+                                            حذف
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </template>
             </div>
         </div>
-        <div class="absolute bottom-6 left-4 right-4 mx-auto border-t border-[#1d1d1d] pt-4">
-            <div class="flex items-center justify-between">
-                <div class="flex item-center gap-x-3">
-                    <div style="background: linear-gradient(145deg, rgb(68, 32, 11), rgb(29, 17, 11))"
-                         class="w-9 h-9 flex-center text-[#FFD3B4] border border-[#613115] rounded-xl select-none">
-                        پ
+        <div
+                x-data="{
+                    baseURL: 'http://localhost:3000',
+                    user: '',
+                    isLoading: true,
+                    async userInfo() {
+                        const response = await fetch(`${this.baseURL}/api/auth/me`, {credentials: 'include'});
+
+                        const data = await response.json();
+
+                        this.isLoading = false;
+
+                        this.user = data;
+                    }
+                }" x-init="userInfo()"
+                class="absolute bottom-6 left-4 right-4 mx-auto border-t border-[#1d1d1d] pt-4">
+            <div x-data="{isOpenUserModal: false}" @click.outside="isOpenUserModal = false" class="flex items-center justify-between relative w-full cursor-pointer">
+                <div x-show="isOpenUserModal" x-transition x-cloak style="box-shadow: 1px 0 8px 1px rgba(255, 255, 255, 0.02)" class="absolute left-0 right-0 bottom-15 rounded-2xl bg-[#121212] p-4 w-64 h-76 shadow-[1px_0_10px_rgba(255,255,255, 0.1)] z-10000">
+                    <div class="flex items-center justify-between pb-2 border-b border-zinc-800">
+                        <div class="flex items-center gap-x-3">
+                            <img src="/images/user-avatar.jpg" alt="User Avatar" class="size-8 rounded-full">
+                            <p x-text="user.name" class="text-xs"></p>
+                        </div>
+                        <a href="/dashboard">
+                            <svg class="size-4 text-gray-500">
+                                <use href="#chevron-left"></use>
+                            </svg>
+                        </a>
                     </div>
-                    <div>
-                        <strong class="block font-DanaDemiBold text-xs/3">پارسا راد</strong>
-                        <span class="text-[9px] text-[#F97316]">پلن حرفه ای</span>
+                    <ul class="mt-2 space-y-1">
+                        <li class="user-modal-item">
+                            <a href="#" class="user-modal-link">
+                                <svg class="size-5">
+                                    <use href="#user"></use>
+                                </svg>
+                                حساب کاربری
+                            </a>
+                        </li>
+                        <li class="user-modal-item">
+                            <a href="#" class="user-modal-link">
+                                <svg class="size-5">
+                                    <use href="#sparkles"></use>
+                                </svg>
+                                ارتقا بسته
+                            </a>
+                        </li>
+                        <li class="user-modal-item">
+                            <a href="#" class="user-modal-link">
+                                <svg class="size-5">
+                                    <use href="#cog-6-tooth"></use>
+                                </svg>
+                                تنظیمات
+                            </a>
+                        </li>
+                        <div class="w-full h-px bg-zinc-800 my-2"></div>
+                        <li class="user-modal-item">
+                            <a href="#" class="user-modal-link">
+                                <svg class="size-5">
+                                    <use href="#question-mark-circle"></use>
+                                </svg>
+                                راهنما و پشتیبانی
+                            </a>
+                        </li>
+                        <li class="user-modal-item">
+                            <a href="#" class="user-modal-link hover:text-red-500 hover:bg-red-500/5">
+                                <svg class="size-5">
+                                    <use href="#arrow-right-start-on-rectangle"></use>
+                                </svg>
+                                خروج
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div @click="isOpenUserModal = !isOpenUserModal" class="flex item-center gap-x-3 w-full ">
+                    <div x-text="user.name.slice(0, 1)"
+                         :class="isLoading ? 'bg-white/6 transition-main duration-300 animate-pulse' : 'border border-[#613115] bg-linear-145 from-[#44200b] to-[#1d110b]'"
+                         class="w-9 h-9 flex-center text-[#FFD3B4] rounded-xl select-none">
+
                     </div>
+                    <template x-if="isLoading">
+                        <div>
+                            <div class="w-16 h-2.5 rounded-full bg-white/6 transition-main duration-300 animate-pulse"></div>
+                            <div class="mt-2 w-10 h-2.5 rounded-full bg-white/6 transition-main duration-300 animate-pulse"></div>
+                        </div>
+                    </template>
+                    <template x-if="!isLoading">
+                        <div>
+                            <strong x-text="user.name" class="block font-DanaDemiBold text-xs/3"></strong>
+                            <span x-text="`پلن ${user.plan}`" class="text-[9px] text-[#F97316]"></span>
+                        </div>
+                    </template>
                 </div>
                 <div class="flex-center">
-                    <button class="flex-center cursor-pointer w-9.5 h-9.5 group transition-main duration-300 rounded-xl hover:bg-[#181818] shrink-0">
-                        <svg class="size-5 transition-main duration-300 group-hover:rotate-45 group-hover:text-[#eee] text-[#858585]">
-                            <use href="#cog-6-tooth"></use>
-                        </svg>
+                    <button class="px-5 py-2 text-xs rounded-full bg-orange-600/65">
+                        <a class="flex items-center gap-x-2" href="/plans">
+                            <svg class="size-5">
+                                <use href="#sparkles"></use>
+                            </svg>
+                            ارتقا
+                        </a>
                     </button>
                 </div>
             </div>
@@ -361,7 +470,7 @@
     </header>
     <section class="w-full h-full py-3 px-6">
         <div class="max-w-5xl h-full mx-auto">
-            <div class="hidden items-center justify-center flex-col h-screen">
+            <div class="flex items-center justify-center flex-col h-screen">
                 <div class="relative">
                     <div style="background: linear-gradient(145deg, rgb(33, 17, 8), rgb(13, 11, 10) 65%); box-shadow: inset 0 0 24px rgba(249, 115, 22, 0.07), 0 12px 36px 0 rgba(0, 0, 0, 0.5)"
                          class="w-14.5 h-14.5 border border-[#F97316]/25 rounded-2xl flex-center z-10">
@@ -465,13 +574,14 @@
                     </button>
                 </div>
             </div>
-            <div class="mt-30">
+            <div class="mt-30 hidden">
                 <div class="group">
                     <div class="p-3 rounded-2xl leading-5 bg-[#F97316]/66 w-fit">
                         <p>سلام!</p>
                     </div>
                     <div class="flex items-center gap-x-1 mt-2 pr-1 md:invisible md:opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-                        <button onclick="editQuestion(event)" class="w-7 h-7 flex-center rounded-lg transition-main hover:bg-[#121212] cursor-pointer">
+                        <button onclick="editQuestion(event)"
+                                class="w-7 h-7 flex-center rounded-lg transition-main hover:bg-[#121212] cursor-pointer">
                             <svg class="size-3">
                                 <use href="#edit-pencil"></use>
                             </svg>

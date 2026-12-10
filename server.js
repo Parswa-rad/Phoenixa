@@ -11,6 +11,6 @@ const port = process.env.PORT;
   console.log("Successfully Connect to Database");
 })();
 
-app.listen(port, "0.0.0.0", () => {
+app.listen(port, () => {
   console.log(`Server Running On Port ${port}`);
 });

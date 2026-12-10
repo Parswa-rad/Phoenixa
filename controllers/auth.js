@@ -99,7 +99,6 @@ exports.login = async (req, res, next) => {
 };
 
 exports.getMe = async (req, res) => {
-  res.status(200).json({
-    user: req.user,
-  });
+  const { user } = req;
+  res.status(200).json(user);
 };

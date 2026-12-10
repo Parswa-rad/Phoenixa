@@ -28,4 +28,6 @@ router.route("/messages").post(auth, controller.sendMessage);
 
 router.route("/message/:id").patch(auth, isValidID, controller.updateMessage);
 
+router.route("/models").get(controller.getModels);
+
 module.exports = router;

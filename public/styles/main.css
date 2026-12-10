@@ -270,4 +270,19 @@
     .chat-suggestion-card:hover {
         background: linear-gradient(145deg, #17120f, #0c0c0c);
     }
+
+    .user-modal-link {
+        display: flex;
+        align-items: center;
+        column-gap: 12px;
+        padding: 10px 8px;
+        border-radius: 12px;
+        transition: all 200ms ease-in;
+    }
+
+    .user-modal-link:hover {
+        background: #1A1A1A;
+    }
+
+
 }

@@ -8,7 +8,7 @@ const schema = mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["USER", "ASSISTANT"],
+      enum: ["USER", "AGENT"],
       required: true,
     },
     content: {
