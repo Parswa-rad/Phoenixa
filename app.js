@@ -8,6 +8,7 @@ const chatRouter = require("./routes/chat");
 const viewRouter = require("./views/view");
 const userRouter = require("./routes/user");
 const path = require("path");
+const { errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -39,6 +40,9 @@ app.use(bodyParser.urlencoded());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 app.use(helmet({ contentSecurityPolicy: false }));
+
+// Global Error Handler
+app.use(errorHandler);
 
 // Routes
 app.use("/api/auth", authRouter);
